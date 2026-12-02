@@ -17,6 +17,7 @@ class TestSave:
         assert VideoORM.objects.count() == 1
 
         video_model = VideoORM.objects.first()
+        assert video_model is not None
         assert video_model.id == mock_video_without_media.id
         assert video_model.title == mock_video_without_media.title
         assert not video_model.published

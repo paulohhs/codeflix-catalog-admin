@@ -1,5 +1,8 @@
 from uuid import UUID
 
+from django.core.files.uploadedfile import UploadedFile
+from typing import cast
+
 from rest_framework import viewsets
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -59,7 +62,7 @@ class VideoViewSet(viewsets.ViewSet):
         )
 
     def partial_update(self, request: Request, pk: UUID) -> Response:
-        file = request.FILES["video_file"]
+        file = cast(UploadedFile, request.FILES["video_file"])
         content = file.read()
         content_type = file.content_type
 
@@ -73,9 +76,9 @@ class VideoViewSet(viewsets.ViewSet):
             upload_video.execute(
                 input=UploadVideo.Input(
                     video_id=pk,
-                    file_name=file.name,
+                    file_name=file.name or "",
                     content=content,
-                    content_type=content_type,
+                    content_type=content_type or "",
                 )
             )
         except VideoNotFound as err:
