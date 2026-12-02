@@ -11,6 +11,7 @@ from rest_framework.status import (
     HTTP_400_BAD_REQUEST,
 )
 
+from src.django_project.permissions import IsAdmin, IsAuthenticated
 from src.core.category.application.usecases.exceptions import InvalidCategoryData
 from src.core.category.application.usecases.create_category import (
     CreateCategory,
@@ -45,6 +46,8 @@ from src.django_project.category_app.serializers import (
 
 
 class CategoryViewSet(viewsets.ViewSet):
+    permission_classes = [IsAuthenticated & IsAdmin]
+
     def list(self, request: Request) -> Response:
         input = ListCategory.Input(
             order_by=request.query_params.get("order_by", "name"),
