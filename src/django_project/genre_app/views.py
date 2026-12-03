@@ -1,6 +1,3 @@
-from uuid import UUID
-
-from django.shortcuts import render
 from rest_framework import viewsets
 from rest_framework.response import Response
 from rest_framework.request import Request
@@ -30,9 +27,12 @@ from src.django_project.genre_app.serializers import (
     ListGenreOutputSerializer,
     UpdateGenreInputSerializer,
 )
+from src.django_project.permissions import IsAdmin, IsAuthenticated
 
 
 class GenreViewSet(viewsets.ViewSet):
+    permission_classes = [IsAuthenticated & IsAdmin]
+
     def list(self, request: Request) -> Response:
         input = ListGenre.Input(
             order_by=request.query_params.get("order_by", "name"),
