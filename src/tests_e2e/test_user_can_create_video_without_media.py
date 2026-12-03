@@ -1,6 +1,5 @@
 import pytest
 
-from rest_framework.test import APIClient
 from rest_framework import status
 
 
@@ -9,9 +8,10 @@ class TestCanCreateVideo:
     def test_user_can_create_video_without_media(
         self,
         mock_create_video_valid_payload_without_media,
+        authenticated_api_client,
     ):
         url = '/api/videos/'
-        api_client = APIClient()
+        api_client = authenticated_api_client
 
         list_response = api_client.get(url)
         assert list_response.status_code == status.HTTP_200_OK

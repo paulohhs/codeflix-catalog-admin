@@ -10,9 +10,10 @@ class TestCanCreateVideoAndUploadMedia:
     def test_user_can_create_video_and_upload_video_midia(
         self,
         mock_create_video_valid_payload_without_media,
+        authenticated_api_client,
     ):
         url = '/api/videos/'
-        api_client = APIClient()
+        api_client = authenticated_api_client
 
         # Confirma que não existe vídeos na listagem
         list_response = api_client.get(url)
@@ -71,7 +72,7 @@ class TestCanCreateVideoAndUploadMedia:
             content=b"images/123123/video.mp4",
             content_type="video/mp4"
         )
-        response = APIClient().patch(
+        response = authenticated_api_client.patch(
             f"/api/videos/{created_video_id}/",
             data={"video_file": video_file_mock},
             format="multipart",

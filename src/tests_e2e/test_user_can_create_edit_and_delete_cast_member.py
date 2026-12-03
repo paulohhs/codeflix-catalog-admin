@@ -6,8 +6,8 @@ from rest_framework import status
 
 @pytest.mark.django_db
 class TestUserCanCreateEditAndDeleteCastMember:
-    def test_user_can_create_edit_and_delete_cast_member(self):
-        api_client = APIClient()
+    def test_user_can_create_edit_and_delete_cast_member(self, authenticated_api_client):
+        api_client = authenticated_api_client
 
         # Verifica que lista esta vazia
         list_response = api_client.get('/api/cast_members/')

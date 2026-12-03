@@ -2,7 +2,6 @@ import uuid
 
 import pytest
 
-from rest_framework.test import APIClient
 from rest_framework import status
 
 
@@ -11,9 +10,10 @@ class TestCannotCreateVideo:
     def test_invalid_payload_cannot_create_video(
         self,
         mock_create_video_valid_payload_without_media,
+        authenticated_api_client,
     ):
         url = '/api/videos/'
-        api_client = APIClient()
+        api_client = authenticated_api_client
 
         # Invalid title
         mock_create_video_valid_payload_without_media["title"] = ""

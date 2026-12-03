@@ -4,7 +4,6 @@ from uuid import UUID
 import pytest
 
 from django.core.files.uploadedfile import SimpleUploadedFile
-from rest_framework.test import APIClient
 from rest_framework import status
 
 from src.core.video.domain.value_objects import ImageMedia, AudioVideoMedia, MediaStatus, MediaType
@@ -17,11 +16,12 @@ class TestCreateAPI:
     def test_when_payload_is_invalid_then_return_400(
         self,
         mock_create_video_valid_payload_without_media,
+        authenticated_api_client,
     ):
         url = '/api/videos/'
 
         mock_create_video_valid_payload_without_media["title"] = ""
-        response = APIClient().post(
+        response = authenticated_api_client.post(
             url,
             data=mock_create_video_valid_payload_without_media
         )
@@ -31,10 +31,11 @@ class TestCreateAPI:
         self,
         mock_create_video_valid_payload_without_media,
         video_repository,
+        authenticated_api_client,
     ):
         url = '/api/videos/'
 
-        response = APIClient().post(
+        response = authenticated_api_client.post(
             url,
             data=mock_create_video_valid_payload_without_media
         )
@@ -68,6 +69,7 @@ class TestPatchAPI:
         self,
         mock_video_without_media,
         video_repository,
+        authenticated_api_client,
     ):
         assert mock_video_without_media.video is None
         video_repository.save(video=mock_video_without_media)
@@ -79,7 +81,7 @@ class TestPatchAPI:
         )
 
         url = f"/api/videos/{mock_video_without_media.id}/"
-        response = APIClient().patch(
+        response = authenticated_api_client.patch(
             url,
             data={"video_file": video_file_mock},
             format="multipart",
@@ -125,7 +127,7 @@ class TestListAPI:
             "media_type": audio_video.media_type.value,
         }
 
-    def test_when_videos_does_not_exist_then_return_empty_list(self):
+    def test_when_videos_does_not_exist_then_return_empty_list(self, authenticated_api_client):
         expected_response = {
             "data": [],
             "meta": {
@@ -136,7 +138,7 @@ class TestListAPI:
         }
         url = "/api/videos/"
 
-        response = APIClient().get(url)
+        response = authenticated_api_client.get(url)
         assert response.status_code == status.HTTP_200_OK
         assert response.data == expected_response
 
@@ -150,6 +152,7 @@ class TestListAPI:
         mock_video,
         video_repository,
         current_page,
+        authenticated_api_client,
     ):
         banner = ImageMedia(name="banner.png", raw_location="images/banner.png")
         video_media = AudioVideoMedia(
@@ -209,6 +212,6 @@ class TestListAPI:
         }
         url = f"/api/videos/?order_by=title&current_page={current_page}"
 
-        response = APIClient().get(url)
+        response = authenticated_api_client.get(url)
         assert response.status_code == status.HTTP_200_OK
         assert response.data == expected_response

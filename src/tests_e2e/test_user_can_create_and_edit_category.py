@@ -6,8 +6,8 @@ from rest_framework import status
 
 @pytest.mark.django_db
 class TestCreateAndEditCategory:
-    def test_user_can_create_and_edit_category(self):
-        api_client = APIClient()
+    def test_user_can_create_and_edit_category(self, authenticated_api_client: APIClient):
+        api_client = authenticated_api_client
 
         # Verifica que lista esta vazia
         list_response = api_client.get('/api/categories/')
