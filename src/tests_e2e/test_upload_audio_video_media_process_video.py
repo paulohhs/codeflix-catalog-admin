@@ -37,8 +37,8 @@ class TestUploadAudioVideoMediaProcessVideo:
         print("Sent message")
         connection.close()
 
-    def test_upload_audio_video_media_process_video(self):
-        api_client = APIClient()
+    def test_upload_audio_video_media_process_video(self, authenticated_api_client: APIClient):
+        api_client = authenticated_api_client
 
         # Verifica que lista de categorias esta vazia
         list_response = api_client.get('/api/categories/')
