@@ -25,9 +25,12 @@ from src.django_project.cast_member_app.serializers import (
     DeleteCastMemberInputSerializer,
     UpdateCastMemberInputSerializer,
 )
+from src.django_project.permissions import IsAdmin, IsAuthenticated
 
 
 class CastMemberViewSet(viewsets.ViewSet):
+    permission_classes = [IsAuthenticated & IsAdmin]
+
     def list(self, request: Request) -> Response:
         input = ListCastMember.Input(
             order_by=request.query_params.get("order_by", "name"),
