@@ -7,24 +7,21 @@ class TestUpdateGenre:
         mock_im_category_repository_with_data,
         mock_im_genre_repository_with_data,
     ):
-        (
-            movie_category,
-            documentary_category,
-            category_repository
-        ) = mock_im_category_repository_with_data
+        (movie_category, documentary_category, category_repository) = (
+            mock_im_category_repository_with_data
+        )
 
         genre, _, genre_repository = mock_im_genre_repository_with_data
 
         use_case = UpdateGenre(
-            repository=genre_repository,
-            category_repository=category_repository
+            repository=genre_repository, category_repository=category_repository
         )
 
         input = UpdateGenre.Input(
             id=genre.id,
             name="Terror",
             is_active=False,
-            categories={movie_category.id, documentary_category.id}
+            categories={movie_category.id, documentary_category.id},
         )
         use_case.execute(input=input)
 

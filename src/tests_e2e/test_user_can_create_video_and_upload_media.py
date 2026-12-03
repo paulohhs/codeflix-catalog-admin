@@ -1,7 +1,5 @@
 import pytest
-
 from django.core.files.uploadedfile import SimpleUploadedFile
-from rest_framework.test import APIClient
 from rest_framework import status
 
 
@@ -12,7 +10,7 @@ class TestCanCreateVideoAndUploadMedia:
         mock_create_video_valid_payload_without_media,
         authenticated_api_client,
     ):
-        url = '/api/videos/'
+        url = "/api/videos/"
         api_client = authenticated_api_client
 
         # Confirma que não existe vídeos na listagem
@@ -26,24 +24,32 @@ class TestCanCreateVideoAndUploadMedia:
             data=mock_create_video_valid_payload_without_media,
         )
         assert create_response.status_code == status.HTTP_201_CREATED
-        assert create_response.data['id']
+        assert create_response.data["id"]
 
-        created_video_id = create_response.data['id']
+        created_video_id = create_response.data["id"]
 
         expected_data = {
             "data": [
                 {
                     "id": created_video_id,
                     "title": mock_create_video_valid_payload_without_media["title"],
-                    "description": mock_create_video_valid_payload_without_media["description"],
-                    "launch_year": mock_create_video_valid_payload_without_media["launch_year"],
-                    "duration": '1.00',
+                    "description": mock_create_video_valid_payload_without_media[
+                        "description"
+                    ],
+                    "launch_year": mock_create_video_valid_payload_without_media[
+                        "launch_year"
+                    ],
+                    "duration": "1.00",
                     "rating": mock_create_video_valid_payload_without_media["rating"],
                     "opened": mock_create_video_valid_payload_without_media["opened"],
                     "published": False,
-                    "categories": mock_create_video_valid_payload_without_media["categories"],
+                    "categories": mock_create_video_valid_payload_without_media[
+                        "categories"
+                    ],
                     "genres": mock_create_video_valid_payload_without_media["genres"],
-                    "cast_members": mock_create_video_valid_payload_without_media["cast_members"],
+                    "cast_members": mock_create_video_valid_payload_without_media[
+                        "cast_members"
+                    ],
                     "banner": None,
                     "thumbnail": None,
                     "thumbnail_half": None,
@@ -55,7 +61,7 @@ class TestCanCreateVideoAndUploadMedia:
                 "current_page": 1,
                 "per_page": 2,
                 "total": 1,
-            }
+            },
         }
 
         # Confirma que o vídeo criado aparece na listagem
@@ -70,7 +76,7 @@ class TestCanCreateVideoAndUploadMedia:
         video_file_mock = SimpleUploadedFile(
             name="video.mp4",
             content=b"images/123123/video.mp4",
-            content_type="video/mp4"
+            content_type="video/mp4",
         )
         response = authenticated_api_client.patch(
             f"/api/videos/{created_video_id}/",

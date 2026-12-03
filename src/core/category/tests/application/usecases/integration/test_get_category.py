@@ -36,7 +36,7 @@ class TestGetCategory:
         self,
         mock_im_category_repository_with_data,
     ):
-        _, _, repository  = mock_im_category_repository_with_data
+        _, _, repository = mock_im_category_repository_with_data
 
         use_case = GetCategory(repository=repository)
         request = GetCategoryRequest(id=uuid.uuid4())

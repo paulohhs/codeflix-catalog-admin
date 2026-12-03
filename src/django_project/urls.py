@@ -14,15 +14,15 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import path
-
 from rest_framework.routers import DefaultRouter
 
-from src.django_project.video_app.views import VideoViewSet
+from src.django_project.cast_member_app.views import CastMemberViewSet
 from src.django_project.category_app.views import CategoryViewSet
 from src.django_project.genre_app.views import GenreViewSet
-from src.django_project.cast_member_app.views import CastMemberViewSet
+from src.django_project.video_app.views import VideoViewSet
 
 router = DefaultRouter()
 router.register(r"api/categories", CategoryViewSet, basename="category")
@@ -31,5 +31,5 @@ router.register(r"api/cast_members", CastMemberViewSet, basename="cast_member")
 router.register(r"api/videos", VideoViewSet, basename="video")
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path("admin/", admin.site.urls),
 ] + router.urls

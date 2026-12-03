@@ -1,13 +1,12 @@
 import uuid
 
+import pytest
 from rest_framework import status
 from rest_framework.test import APIClient
 
-import pytest
-
 from src.core.cast_member.domain.cast_member import CastMemberType
-from src.django_project.cast_member_app.repository import DjangoORMCastMemberRepository
 from src.django_project.cast_member_app.models import CastMember as CastMemberORM
+from src.django_project.cast_member_app.repository import DjangoORMCastMemberRepository
 
 
 @pytest.mark.django_db
@@ -33,7 +32,9 @@ class TestCreateAPI:
         assert saved_cast_member.name == "Actor Member"
         assert saved_cast_member.type == CastMemberType.ACTOR
 
-    def test_when_request_data_is_invalid_then_return_400(self, authenticated_api_client):
+    def test_when_request_data_is_invalid_then_return_400(
+        self, authenticated_api_client
+    ):
         url = "/api/cast_members/"
         data = {
             "name": "",
@@ -50,7 +51,9 @@ class TestCreateAPI:
 
 @pytest.mark.django_db
 class TestListAPI:
-    def test_when_does_not_exist_cast_member_return_empty_list(self, authenticated_api_client):
+    def test_when_does_not_exist_cast_member_return_empty_list(
+        self, authenticated_api_client
+    ):
         url = "/api/cast_members/"
 
         response = authenticated_api_client.get(url)
@@ -64,7 +67,7 @@ class TestListAPI:
             ("name", 2),
             ("type", 1),
             ("type", 2),
-        ]
+        ],
     )
     def test_list_cast_members(
         self,
@@ -101,13 +104,14 @@ class TestListAPI:
                     "id": str(cast_member.id),
                     "name": cast_member.name,
                     "type": cast_member.type,
-                } for cast_member in expected_data_per_page[current_page]
+                }
+                for cast_member in expected_data_per_page[current_page]
             ],
             "meta": {
                 "current_page": current_page,
                 "per_page": 2,
                 "total": 4,
-            }
+            },
         }
 
         url = f"/api/cast_members/?order_by={order_by}&current_page={current_page}"
@@ -162,12 +166,11 @@ class TestUpdateAPI:
 
         assert response.status_code == status.HTTP_400_BAD_REQUEST
 
-    def test_when_cast_member_does_not_exist_then_return_404(self, authenticated_api_client) -> None:
+    def test_when_cast_member_does_not_exist_then_return_404(
+        self, authenticated_api_client
+    ) -> None:
         url = f"/api/cast_members/{str(uuid.uuid4())}/"
-        data = {
-            "name": "Member Does Not Exist",
-            "type": CastMemberType.DIRECTOR
-        }
+        data = {"name": "Member Does Not Exist", "type": CastMemberType.DIRECTOR}
         response = authenticated_api_client.put(url, data=data)
 
         assert response.status_code == status.HTTP_404_NOT_FOUND
@@ -175,7 +178,9 @@ class TestUpdateAPI:
 
 @pytest.mark.django_db
 class TestDeleteAPI:
-    def test_when_cast_member_doesnt_exist_then_raise_404(self, authenticated_api_client):
+    def test_when_cast_member_doesnt_exist_then_raise_404(
+        self, authenticated_api_client
+    ):
         url = f"/api/cast_members/{uuid.uuid4()}/"
         response = authenticated_api_client.delete(url)
 
@@ -188,10 +193,7 @@ class TestDeleteAPI:
         assert response.status_code == status.HTTP_400_BAD_REQUEST
 
     def test_delete_cast_member_from_repository(
-        self,
-        mock_actor_member,
-        cast_member_repository,
-        authenticated_api_client
+        self, mock_actor_member, cast_member_repository, authenticated_api_client
     ):
         actor_member = mock_actor_member()
         cast_member_repository.save(cast_member=actor_member)

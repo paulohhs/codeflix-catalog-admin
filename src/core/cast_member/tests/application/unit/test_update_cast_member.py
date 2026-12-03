@@ -2,12 +2,14 @@ import uuid
 
 import pytest
 
-from src.core.cast_member.domain.cast_member import CastMemberType
 from src.core.cast_member.application.use_cases.exceptions import (
     CastMemberNotFound,
     InvalidCastMember,
 )
-from src.core.cast_member.application.use_cases.update_cast_member import UpdateCastMember
+from src.core.cast_member.application.use_cases.update_cast_member import (
+    UpdateCastMember,
+)
+from src.core.cast_member.domain.cast_member import CastMemberType
 
 
 class TestUpdateGenre:
@@ -21,9 +23,7 @@ class TestUpdateGenre:
             repository=mock_cast_member_repository,
         )
         input = UpdateCastMember.Input(
-            id=uuid.uuid4(),
-            name="Actor Member",
-            type=CastMemberType.ACTOR
+            id=uuid.uuid4(), name="Actor Member", type=CastMemberType.ACTOR
         )
 
         with pytest.raises(CastMemberNotFound):
@@ -33,11 +33,9 @@ class TestUpdateGenre:
         self,
         mock_cast_member_repository_with_data,
     ):
-        (
-            cast_member,
-            _,
-            mock_cast_member_repository
-        ) = mock_cast_member_repository_with_data
+        (cast_member, _, mock_cast_member_repository) = (
+            mock_cast_member_repository_with_data
+        )
         mock_cast_member_repository.get_by_id.return_value = cast_member
 
         use_case = UpdateCastMember(
@@ -63,11 +61,9 @@ class TestUpdateGenre:
         self,
         mock_cast_member_repository_with_data,
     ):
-        (
-            cast_member,
-            _,
-            mock_cast_member_repository
-        ) = mock_cast_member_repository_with_data
+        (cast_member, _, mock_cast_member_repository) = (
+            mock_cast_member_repository_with_data
+        )
         mock_cast_member_repository.get_by_id.return_value = cast_member
 
         use_case = UpdateCastMember(

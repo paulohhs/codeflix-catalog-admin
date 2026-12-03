@@ -1,20 +1,20 @@
 from rest_framework import viewsets
-from rest_framework.response import Response
 from rest_framework.request import Request
+from rest_framework.response import Response
 from rest_framework.status import (
     HTTP_200_OK,
     HTTP_201_CREATED,
     HTTP_204_NO_CONTENT,
-    HTTP_404_NOT_FOUND,
     HTTP_400_BAD_REQUEST,
+    HTTP_404_NOT_FOUND,
 )
 
 from src.core.genre.application.use_cases.create_genre import CreateGenre
 from src.core.genre.application.use_cases.delete_genre import DeleteGenre
 from src.core.genre.application.use_cases.exceptions import (
     GenreNotFound,
+    InvalidGenre,
     RelatedCategoriesNotFound,
-    InvalidGenre
 )
 from src.core.genre.application.use_cases.list_genre import ListGenre
 from src.core.genre.application.use_cases.update_genre import UpdateGenre
@@ -37,7 +37,7 @@ class GenreViewSet(viewsets.ViewSet):
         input = ListGenre.Input(
             order_by=request.query_params.get("order_by", "name"),
             current_page=int(request.query_params.get("current_page", 1)),
-            per_page=int(request.query_params.get("per_page", 2))
+            per_page=int(request.query_params.get("per_page", 2)),
         )
 
         use_case = ListGenre(repository=DjangoORMGenreRepository())
@@ -62,10 +62,7 @@ class GenreViewSet(viewsets.ViewSet):
         try:
             output = use_case.execute(input=input)
         except (InvalidGenre, RelatedCategoriesNotFound) as err:
-            return Response(
-                status=HTTP_400_BAD_REQUEST,
-                data={"error": str(err)}
-            )
+            return Response(status=HTTP_400_BAD_REQUEST, data={"error": str(err)})
 
         return Response(
             status=HTTP_201_CREATED,
@@ -86,7 +83,7 @@ class GenreViewSet(viewsets.ViewSet):
             repository=DjangoORMGenreRepository(),
             category_repository=DjangoORMCategoryRepository(),
         )
-        
+
         try:
             use_case.execute(input=input)
         except GenreNotFound:

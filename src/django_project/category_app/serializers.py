@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from src.django_project.shared.serializers import ListResponseSerializer, IdSerializer
+from src.django_project.shared.serializers import IdSerializer, ListResponseSerializer
 
 
 class CategoryResponseSerializer(IdSerializer):

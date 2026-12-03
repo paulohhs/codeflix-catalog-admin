@@ -1,15 +1,15 @@
 import uuid
 
 from src.core.category.domain.category import Category
-from src.core.category.infra.in_memory_category_repository import InMemoryCategoryRepository
+from src.core.category.infra.in_memory_category_repository import (
+    InMemoryCategoryRepository,
+)
 
 
 class TestSave:
     def test_can_save_category(self):
         repository = InMemoryCategoryRepository()
-        category = Category(
-            name="Test Category"
-        )
+        category = Category(name="Test Category")
 
         repository.save(category)
 
@@ -19,9 +19,7 @@ class TestSave:
 
 class TestGetById:
     def test_get_by_id(self):
-        category = Category(
-            name="Test Category"
-        )
+        category = Category(name="Test Category")
         repository = InMemoryCategoryRepository(categories=[category])
 
         founded_category = repository.get_by_id(category.id)
@@ -30,12 +28,10 @@ class TestGetById:
         assert founded_category.id == category.id
         assert founded_category.name == category.name
         assert founded_category.description == category.description
-        assert founded_category.is_active == category.is_active   
+        assert founded_category.is_active == category.is_active
 
     def test_get_by_id_not_found(self):
-        category = Category(
-            name="Test Category"
-        )
+        category = Category(name="Test Category")
         repository = InMemoryCategoryRepository(categories=[category])
 
         founded_category = repository.get_by_id(uuid.uuid4())

@@ -21,7 +21,7 @@ class Category(Entity):
     def validate(self):
         if not self.name:
             self.notification.add_error("name cannot be empty")
-        
+
         if len(self.name) > 255:
             self.notification.add_error("name cannot be longer than 255")
 
@@ -30,7 +30,7 @@ class Category(Entity):
 
         if self.notification.has_errors:
             raise ValueError(self.notification.messages)
-    
+
     def update_category(self, name, description):
         self.name = name
         self.description = description

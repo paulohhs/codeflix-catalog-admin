@@ -1,6 +1,10 @@
 from rest_framework import serializers
 
-from src.django_project.shared.serializers import ListResponseSerializer, IdSerializer, SetField
+from src.django_project.shared.serializers import (
+    IdSerializer,
+    ListResponseSerializer,
+    SetField,
+)
 
 
 class GenreOutputSerializer(IdSerializer):
@@ -11,7 +15,7 @@ class GenreOutputSerializer(IdSerializer):
 
 class ListGenreOutputSerializer(ListResponseSerializer):
     data = GenreOutputSerializer(many=True)
-    
+
 
 class CreateGenreInputSerializer(serializers.Serializer):
     name = serializers.CharField(max_length=255, allow_blank=False)
@@ -26,7 +30,9 @@ class CreateGenreOutputSerializer(IdSerializer):
 class UpdateGenreInputSerializer(IdSerializer):
     name = serializers.CharField(required=True)
     is_active = serializers.BooleanField(required=True)
-    categories = SetField(child=serializers.UUIDField(), required=True, allow_empty=True)
+    categories = SetField(
+        child=serializers.UUIDField(), required=True, allow_empty=True
+    )
 
 
 class DeleteGenreInputSerializer(IdSerializer):

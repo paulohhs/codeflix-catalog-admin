@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from uuid import UUID
 
-from src.core.cast_member.domain.cast_member_repository import CastMemberRepository
 from src.core.cast_member.application.use_cases.exceptions import CastMemberNotFound
+from src.core.cast_member.domain.cast_member_repository import CastMemberRepository
 
 
 class DeleteCastMember:

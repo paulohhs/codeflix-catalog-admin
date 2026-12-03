@@ -1,15 +1,18 @@
 import pytest
 
-from src.core.video.domain.value_objects import MediaStatus, MediaType, AudioVideoMedia
-from src.core.video.application.use_cases.process_audio_video_media import ProcessAudioVideoMedia
+from src.core.video.application.use_cases.process_audio_video_media import (
+    ProcessAudioVideoMedia,
+)
+from src.core.video.domain.value_objects import AudioVideoMedia, MediaStatus, MediaType
 
 
 class TestProcessAudioVideoMedia:
     @pytest.mark.parametrize(
-        "media_type", [
+        "media_type",
+        [
             MediaType.BANNER,
             MediaType.THUMBNAIL,
-        ]
+        ],
     )
     def test_process_video_with_invalid_media_type_request(
         self,
@@ -34,18 +37,17 @@ class TestProcessAudioVideoMedia:
             media_type=media_type,
         )
 
-        use_case = ProcessAudioVideoMedia(
-            video_repository=mock_im_video_repository
-        )
+        use_case = ProcessAudioVideoMedia(video_repository=mock_im_video_repository)
 
         with pytest.raises(ValueError, match="The media type must be VIDEO or TRAILER"):
             use_case.execute(request=input)
 
     @pytest.mark.parametrize(
-        "media_name, media_type", [
+        "media_name, media_type",
+        [
             ("video.mp4", MediaType.VIDEO),
             ("trailer.mp4", MediaType.TRAILER),
-        ]
+        ],
     )
     def test_process_audio_video_media_complete_and_publish(
         self,
@@ -73,9 +75,7 @@ class TestProcessAudioVideoMedia:
             media_type=media_type,
         )
 
-        use_case = ProcessAudioVideoMedia(
-            video_repository=mock_im_video_repository
-        )
+        use_case = ProcessAudioVideoMedia(video_repository=mock_im_video_repository)
         use_case.execute(request=input)
 
         video_from_repo = mock_im_video_repository.get_by_id(video.id)
@@ -112,9 +112,7 @@ class TestProcessAudioVideoMedia:
             media_type=MediaType.VIDEO,
         )
 
-        use_case = ProcessAudioVideoMedia(
-            video_repository=mock_im_video_repository
-        )
+        use_case = ProcessAudioVideoMedia(video_repository=mock_im_video_repository)
         use_case.execute(request=input)
 
         video_from_repo = mock_im_video_repository.get_by_id(video.id)

@@ -61,10 +61,7 @@ class TestDelete:
 @pytest.mark.django_db
 class TestList:
     def test_list_cast_member(
-        self,
-        mock_actor_member,
-        mock_director_member,
-        cast_member_repository
+        self, mock_actor_member, mock_director_member, cast_member_repository
     ):
         cast_member_1 = mock_actor_member()
         cast_member_repository.save(cast_member=cast_member_1)

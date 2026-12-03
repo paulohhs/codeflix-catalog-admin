@@ -54,7 +54,6 @@ class TestGet:
         assert genre_model is not None
         assert genre_model.name == mock_comedy_genre.name
         assert genre_model.is_active
-                
 
     def test_get_genre_with_categories(
         self,
@@ -64,8 +63,10 @@ class TestGet:
         genre_repository,
     ):
         category_repository.save(category=mock_movie_category)
-        
-        genre = mock_genre_with_categories(name="Comedy", categories={mock_movie_category.id})
+
+        genre = mock_genre_with_categories(
+            name="Comedy", categories={mock_movie_category.id}
+        )
         genre_repository.save(genre=genre)
 
         assert GenreORM.objects.count() == 1
@@ -120,14 +121,12 @@ class TestList:
         category_repository.save(category=mock_movie_category)
 
         comedy_genre = mock_genre_with_categories(
-            name="Comedy",
-            categories={mock_movie_category.id}
+            name="Comedy", categories={mock_movie_category.id}
         )
         genre_repository.save(genre=comedy_genre)
 
         action_genre = mock_genre_with_categories(
-            name="Action",
-            categories={mock_movie_category.id}
+            name="Action", categories={mock_movie_category.id}
         )
         genre_repository.save(genre=action_genre)
 
@@ -170,9 +169,11 @@ class TestUpdate:
         category_repository.save(category=mock_movie_category)
         category_repository.save(category=mock_documentary_category)
 
-        genre = mock_genre_with_categories(name="Comedy", categories={mock_movie_category.id})
+        genre = mock_genre_with_categories(
+            name="Comedy", categories={mock_movie_category.id}
+        )
         genre_repository.save(genre=genre)
-        
+
         genre.categories = {mock_documentary_category.id}
         genre_repository.update(genre=genre)
 

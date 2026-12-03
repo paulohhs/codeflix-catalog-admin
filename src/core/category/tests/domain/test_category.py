@@ -1,11 +1,16 @@
-import pytest
-from uuid import UUID
 import uuid
+from uuid import UUID
+
+import pytest
+
 from src.core.category.domain.category import Category
+
 
 class TestCategory:
     def test_name_is_required(self):
-        with pytest.raises(TypeError, match="missing 1 required positional argument: 'name'"):
+        with pytest.raises(
+            TypeError, match="missing 1 required positional argument: 'name'"
+        ):
             Category()
 
     def test_name_must_have_less_than_256_characters(self):
@@ -33,9 +38,9 @@ class TestCategory:
         category_id = uuid.uuid4()
         category = Category(
             id=category_id,
-            name="Test Category", 
-            description="A test category", 
-            is_active=False
+            name="Test Category",
+            description="A test category",
+            is_active=False,
         )
 
         assert category.id == category_id
@@ -52,11 +57,16 @@ class TestCategory:
             Category(name="Test Category", description="a" * 1025)
 
     def test_name_and_description_are_invalid(self):
-        with pytest.raises(ValueError, match="name cannot be empty, description cannot be longer than 1024"):
+        with pytest.raises(
+            ValueError,
+            match="name cannot be empty, description cannot be longer than 1024",
+        ):
             Category(name="", description="a" * 1025)
 
     def test_category_str_representation(self):
-        category = Category(name="Test Category", description="A test category", is_active=True)
+        category = Category(
+            name="Test Category", description="A test category", is_active=True
+        )
 
         assert str(category) == "Test Category - A test category (True)"
 
@@ -66,7 +76,7 @@ class TestCategory:
             id=category_id,
             name="Test Category",
             description="A test category",
-            is_active=True
+            is_active=True,
         )
 
         assert repr(category) == f"<Category Test Category ({category_id})>"

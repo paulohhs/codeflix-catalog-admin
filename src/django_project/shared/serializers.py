@@ -1,6 +1,6 @@
-from rest_framework import serializers
-from typing import TypeVar, Generic
+from typing import Generic, TypeVar
 
+from rest_framework import serializers
 
 T = TypeVar("T")
 

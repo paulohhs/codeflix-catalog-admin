@@ -1,4 +1,5 @@
 import uuid
+
 import pytest
 
 from src.core.category.application.usecases.delete_category import (

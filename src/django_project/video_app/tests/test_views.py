@@ -2,12 +2,16 @@ from decimal import Decimal
 from uuid import UUID
 
 import pytest
-
 from django.core.files.uploadedfile import SimpleUploadedFile
 from rest_framework import status
 
-from src.core.video.domain.value_objects import ImageMedia, AudioVideoMedia, MediaStatus, MediaType
-from src.core.video.domain.value_objects import Rating
+from src.core.video.domain.value_objects import (
+    AudioVideoMedia,
+    ImageMedia,
+    MediaStatus,
+    MediaType,
+    Rating,
+)
 from src.core.video.domain.video import Video
 
 
@@ -18,12 +22,11 @@ class TestCreateAPI:
         mock_create_video_valid_payload_without_media,
         authenticated_api_client,
     ):
-        url = '/api/videos/'
+        url = "/api/videos/"
 
         mock_create_video_valid_payload_without_media["title"] = ""
         response = authenticated_api_client.post(
-            url,
-            data=mock_create_video_valid_payload_without_media
+            url, data=mock_create_video_valid_payload_without_media
         )
         assert response.status_code == status.HTTP_400_BAD_REQUEST
 
@@ -33,11 +36,10 @@ class TestCreateAPI:
         video_repository,
         authenticated_api_client,
     ):
-        url = '/api/videos/'
+        url = "/api/videos/"
 
         response = authenticated_api_client.post(
-            url,
-            data=mock_create_video_valid_payload_without_media
+            url, data=mock_create_video_valid_payload_without_media
         )
         assert response.status_code == status.HTTP_201_CREATED
         assert response.data["id"]
@@ -54,12 +56,10 @@ class TestCreateAPI:
             categories={
                 UUID(mock_create_video_valid_payload_without_media["categories"][0])
             },
-            genres={
-                UUID(mock_create_video_valid_payload_without_media["genres"][0])
-            },
+            genres={UUID(mock_create_video_valid_payload_without_media["genres"][0])},
             cast_members={
                 UUID(mock_create_video_valid_payload_without_media["cast_members"][0])
-            }
+            },
         )
 
 
@@ -77,7 +77,7 @@ class TestPatchAPI:
         video_file_mock = SimpleUploadedFile(
             name="video.mp4",
             content=b"images/123123/video.mp4",
-            content_type="video/mp4"
+            content_type="video/mp4",
         )
 
         url = f"/api/videos/{mock_video_without_media.id}/"
@@ -92,19 +92,16 @@ class TestPatchAPI:
         assert updated_video.video is not None
         assert updated_video.video == AudioVideoMedia(
             name=video_file_mock.name,
-            raw_location=f'videos/{mock_video_without_media.id}/video.mp4',
-            encoded_location='',
+            raw_location=f"videos/{mock_video_without_media.id}/video.mp4",
+            encoded_location="",
             status=MediaStatus.PENDING,
-            media_type=MediaType.VIDEO
+            media_type=MediaType.VIDEO,
         )
-
 
 
 @pytest.mark.django_db
 class TestListAPI:
-    def _create_image_data_expected(
-        self, image: ImageMedia
-    ) -> dict | None:
+    def _create_image_data_expected(self, image: ImageMedia) -> dict | None:
         if not image:
             return None
 
@@ -127,14 +124,16 @@ class TestListAPI:
             "media_type": audio_video.media_type.value,
         }
 
-    def test_when_videos_does_not_exist_then_return_empty_list(self, authenticated_api_client):
+    def test_when_videos_does_not_exist_then_return_empty_list(
+        self, authenticated_api_client
+    ):
         expected_response = {
             "data": [],
             "meta": {
                 "current_page": 1,
                 "per_page": 2,
                 "total": 0,
-            }
+            },
         }
         url = "/api/videos/"
 
@@ -142,11 +141,7 @@ class TestListAPI:
         assert response.status_code == status.HTTP_200_OK
         assert response.data == expected_response
 
-
-    @pytest.mark.parametrize(
-        "current_page",
-        [1, 2, 3]
-    )
+    @pytest.mark.parametrize("current_page", [1, 2, 3])
     def test_list_video(
         self,
         mock_video,
@@ -160,7 +155,7 @@ class TestListAPI:
             raw_location="images/123123/video.mp4",
             encoded_location="",
             status=MediaStatus.PENDING,
-            media_type=MediaType.VIDEO
+            media_type=MediaType.VIDEO,
         )
         video_1 = mock_video(title="Video Um", banner=banner)
         video_2 = mock_video(title="Video Dois")
@@ -177,7 +172,7 @@ class TestListAPI:
         expected_data_per_page = {
             1: [video_5, video_2],
             2: [video_4, video_3],
-            3: [video_1]
+            3: [video_1],
         }
 
         def _transform_ids_to_strs(_ids: set[UUID]) -> list[str]:
@@ -199,16 +194,19 @@ class TestListAPI:
                     "cast_members": _transform_ids_to_strs(_ids=video.cast_members),
                     "banner": self._create_image_data_expected(video.banner),
                     "thumbnail": self._create_image_data_expected(video.thumbnail),
-                    "thumbnail_half": self._create_image_data_expected(video.thumbnail_half),
+                    "thumbnail_half": self._create_image_data_expected(
+                        video.thumbnail_half
+                    ),
                     "trailer": self._create_audio_video_data_expected(video.trailer),
                     "video": self._create_audio_video_data_expected(video.video),
-                } for video in expected_data_per_page[current_page]
+                }
+                for video in expected_data_per_page[current_page]
             ],
             "meta": {
                 "current_page": current_page,
                 "per_page": 2,
                 "total": 5,
-            }
+            },
         }
         url = f"/api/videos/?order_by=title&current_page={current_page}"
 

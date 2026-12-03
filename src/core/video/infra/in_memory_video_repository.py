@@ -5,7 +5,7 @@ from src.core.video.domain.video import Video
 
 
 class InMemoryVideoRepository(VideoRepository):
-    def __init__(self, videos = None):
+    def __init__(self, videos=None):
         self.videos = videos or []
 
     def save(self, video: Video) -> None:

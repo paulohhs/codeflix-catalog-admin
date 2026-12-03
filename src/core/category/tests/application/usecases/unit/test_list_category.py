@@ -1,9 +1,9 @@
 import pytest
 
-from src.core.category.application.usecases.list_category import ListOutputMeta
 from src.core.category.application.usecases.list_category import (
     CategoryOutput,
     ListCategory,
+    ListOutputMeta,
 )
 
 
@@ -19,8 +19,7 @@ class TestListCategory:
 
         assert isinstance(response, ListCategory.Output)
         assert response == ListCategory.Output(
-            data=[],
-            meta=ListOutputMeta(current_page=1, per_page=2, total=0)
+            data=[], meta=ListOutputMeta(current_page=1, per_page=2, total=0)
         )
 
     def test_when_categories_in_repository_then_return_list(
@@ -50,9 +49,9 @@ class TestListCategory:
                     name=movie_category.name,
                     description=movie_category.description,
                     is_active=movie_category.is_active,
-                )
+                ),
             ],
-            meta=ListOutputMeta(current_page=1, per_page=2, total=2)
+            meta=ListOutputMeta(current_page=1, per_page=2, total=2),
         )
 
     @pytest.mark.parametrize(
@@ -64,7 +63,7 @@ class TestListCategory:
             ("description", 1),
             ("description", 2),
             ("description", 3),
-        ]
+        ],
     )
     def test_sorting_name_and_pagination_then_return_list(
         self,
@@ -126,10 +125,7 @@ class TestListCategory:
         ]
 
         use_case = ListCategory(repository=mock_category_repository)
-        input = ListCategory.Input(
-            order_by=order_by,
-            current_page=current_page
-        )
+        input = ListCategory.Input(order_by=order_by, current_page=current_page)
         response = use_case.execute(input=input)
 
         assert isinstance(response, ListCategory.Output)
@@ -139,5 +135,5 @@ class TestListCategory:
                 current_page=current_page,
                 per_page=2,
                 total=5,
-            )
+            ),
         )

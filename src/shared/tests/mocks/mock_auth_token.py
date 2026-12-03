@@ -28,7 +28,9 @@ def _test_private_key() -> str:
     return f"-----BEGIN PRIVATE KEY-----\n{raw}\n-----END PRIVATE KEY-----\n"
 
 
-def make_token(roles: list[str], expires_in: int = 300, private_key: str | None = None) -> str:
+def make_token(
+    roles: list[str], expires_in: int = 300, private_key: str | None = None
+) -> str:
     payload = {
         "aud": "account",
         "exp": datetime.now(timezone.utc) + timedelta(seconds=expires_in),

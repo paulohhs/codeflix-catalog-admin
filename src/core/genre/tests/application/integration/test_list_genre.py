@@ -1,8 +1,8 @@
-from src.core.genre.application.use_cases.list_genre import (
-    ListGenre,
-    GenreOutput,
-)
 from src.core._shared.application.list_response import ListOutputMeta
+from src.core.genre.application.use_cases.list_genre import (
+    GenreOutput,
+    ListGenre,
+)
 
 
 class TestListGenre:
@@ -16,8 +16,7 @@ class TestListGenre:
 
         genre_repository = mock_im_genre_repository
         genre = mock_genre_with_categories(
-            name="Drama",
-            categories={movie_category.id, documentary_category.id}
+            name="Drama", categories={movie_category.id, documentary_category.id}
         )
         genre_repository.save(genre)
 
@@ -38,13 +37,10 @@ class TestListGenre:
                 current_page=1,
                 per_page=2,
                 total=1,
-            )
+            ),
         )
 
-    def test_when_genre_doesnt_exist_return_empty_data(
-        self,
-        mock_im_genre_repository
-    ):
+    def test_when_genre_doesnt_exist_return_empty_data(self, mock_im_genre_repository):
         use_case = ListGenre(repository=mock_im_genre_repository)
         output = use_case.execute(input=ListGenre.Input())
 

@@ -14,10 +14,7 @@ class ProcessAudioVideoMedia:
         status: MediaStatus
         media_type: MediaType
 
-    def __init__(
-        self,
-        video_repository: VideoRepository
-    ) -> None:
+    def __init__(self, video_repository: VideoRepository) -> None:
         self.video_repository = video_repository
 
     def execute(self, request: Input) -> None:

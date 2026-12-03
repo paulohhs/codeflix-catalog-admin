@@ -2,8 +2,8 @@ from rest_framework import serializers
 
 from src.django_project.shared.serializers import (
     IdSerializer,
-    SetField,
     ListResponseSerializer,
+    SetField,
 )
 
 

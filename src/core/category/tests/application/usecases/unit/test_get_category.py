@@ -1,13 +1,14 @@
 import uuid
+
 import pytest
 
 from src.core.category.application.usecases.exceptions import (
     CategoryNotFound,
 )
 from src.core.category.application.usecases.get_category import (
-    GetCategory, 
-    GetCategoryRequest, 
-    GetCategoryResponse
+    GetCategory,
+    GetCategoryRequest,
+    GetCategoryResponse,
 )
 
 

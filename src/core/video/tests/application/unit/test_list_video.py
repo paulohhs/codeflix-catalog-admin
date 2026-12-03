@@ -1,14 +1,17 @@
 import uuid
+from decimal import Decimal
 
 import pytest
 
-from src.core.video.domain.value_objects import AudioVideoMedia, MediaStatus, MediaType
-from src.core.video.application.use_cases.list_video import ListVideo, VideoOutput
-
-from decimal import Decimal
-from src.core.video.domain.value_objects import Rating
-from src.core.video.domain.video import Video
 from src.core._shared.application.list_response import ListOutputMeta
+from src.core.video.application.use_cases.list_video import ListVideo, VideoOutput
+from src.core.video.domain.value_objects import (
+    AudioVideoMedia,
+    MediaStatus,
+    MediaType,
+    Rating,
+)
+from src.core.video.domain.video import Video
 
 
 class TestListVideo:
@@ -26,7 +29,7 @@ class TestListVideo:
                 raw_location=f"videos/123123123/video.mp4",
                 encoded_location="",
                 status=MediaStatus.COMPLETED,
-                media_type=MediaType.VIDEO
+                media_type=MediaType.VIDEO,
             )
 
         video = Video(
@@ -62,9 +65,8 @@ class TestListVideo:
                     video=video.video,
                 )
             ],
-            meta=ListOutputMeta(current_page=1, per_page=2, total=1)
+            meta=ListOutputMeta(current_page=1, per_page=2, total=1),
         )
-
 
     def test_when_videos_doesnt_exist_return_empty_data(
         self,
@@ -77,4 +79,3 @@ class TestListVideo:
 
         assert len(output.data) == 0
         assert output == ListVideo.Output(data=[])
-

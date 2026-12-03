@@ -1,8 +1,12 @@
 from dataclasses import dataclass
 from uuid import UUID
 
+from src.core._shared.application.list_response import (
+    ListInput,
+    ListOutput,
+    ListOutputMeta,
+)
 from src.core.genre.domain.genre_repository import GenreRepository
-from src.core._shared.application.list_response import ListOutput, ListOutputMeta, ListInput
 
 
 @dataclass
@@ -35,9 +39,10 @@ class ListGenre:
                     name=genre.name,
                     is_active=genre.is_active,
                     categories=genre.categories,
-                ) for genre in genres
+                )
+                for genre in genres
             ],
-            key=lambda genre: getattr(genre, input.order_by)
+            key=lambda genre: getattr(genre, input.order_by),
         )
 
         genres_page = self.Output.paginate(
@@ -51,6 +56,6 @@ class ListGenre:
             meta=ListOutputMeta(
                 current_page=input.current_page,
                 per_page=input.per_page,
-                total=len(sorted_genres)
-            )
+                total=len(sorted_genres),
+            ),
         )

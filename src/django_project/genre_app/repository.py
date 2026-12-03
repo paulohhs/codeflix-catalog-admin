@@ -59,5 +59,5 @@ class GenreModelMapper:
             id=model.id,
             name=model.name,
             is_active=model.is_active,
-            categories={category.id for category in model.categories.all()}
+            categories={category.id for category in model.categories.all()},
         )

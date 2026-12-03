@@ -12,10 +12,7 @@ class TestSave:
         self,
         category_repository,
     ):
-        category = Category(
-            name="Filme",
-            description="Categoria de filmes"
-        )
+        category = Category(name="Filme", description="Categoria de filmes")
         assert CategoryModel.objects.count() == 0
 
         category_repository.save(category=category)
@@ -49,9 +46,7 @@ class TestGet:
             "description": "Categoria de filmes",
             "is_active": True,
         }
-        CategoryModel.objects.create(
-            **dados_category
-        )
+        CategoryModel.objects.create(**dados_category)
         assert CategoryModel.objects.count() == 1
 
         category_db = category_repository.get_by_id(id=category_id)
@@ -75,9 +70,7 @@ class TestDelete:
             "description": "Categoria de filmes",
             "is_active": True,
         }
-        CategoryModel.objects.create(
-            **dados_category
-        )
+        CategoryModel.objects.create(**dados_category)
         assert CategoryModel.objects.count() == 1
 
         category_repository.delete(id=category_id)
@@ -106,19 +99,15 @@ class TestList:
             "description": "Categoria de filmes",
             "is_active": True,
         }
-        CategoryModel.objects.create(
-            **dados_category_filme
-        )
-        
+        CategoryModel.objects.create(**dados_category_filme)
+
         dados_category_serie = {
             "id": category_id_serie,
             "name": "Série",
             "description": "Categoria de séries",
             "is_active": True,
         }
-        CategoryModel.objects.create(
-            **dados_category_serie
-        )
+        CategoryModel.objects.create(**dados_category_serie)
         assert CategoryModel.objects.count() == 2
 
         categories_db = category_repository.list()
@@ -135,7 +124,7 @@ class TestList:
                 name=dados_category_serie["name"],
                 description=dados_category_serie["description"],
                 is_active=dados_category_serie["is_active"],
-            )
+            ),
         ]
 
 

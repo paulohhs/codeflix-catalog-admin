@@ -1,6 +1,7 @@
-import pytest
-from uuid import UUID
 import uuid
+from uuid import UUID
+
+import pytest
 
 from src.core.cast_member.domain.cast_member import CastMember, CastMemberType
 
@@ -8,10 +9,14 @@ from src.core.cast_member.domain.cast_member import CastMember, CastMemberType
 class TestCastMember:
     def test_attributes_is_required(self):
         # Name é obrigatório
-        with pytest.raises(TypeError, match="missing 1 required positional argument: 'name'"):
+        with pytest.raises(
+            TypeError, match="missing 1 required positional argument: 'name'"
+        ):
             CastMember(type=CastMemberType.ACTOR)
 
-        with pytest.raises(TypeError, match="missing 1 required positional argument: 'type'"):
+        with pytest.raises(
+            TypeError, match="missing 1 required positional argument: 'type'"
+        ):
             CastMember(name="Member 1")
 
     def test_name_must_have_less_than_256_characters(self):
@@ -39,9 +44,7 @@ class TestCastMember:
     def test_genre_repr_representation(self):
         cast_member_id = uuid.uuid4()
         cast_member = CastMember(
-            id=cast_member_id,
-            name="Member 1",
-            type=CastMemberType.ACTOR
+            id=cast_member_id, name="Member 1", type=CastMemberType.ACTOR
         )
 
         assert repr(cast_member) == f"<CastMember Member 1 ({cast_member_id})>"
@@ -50,8 +53,12 @@ class TestCastMember:
 class TestEquality:
     def test_when_genres_have_same_id_they_are_equal(self):
         cast_member_id = uuid.uuid4()
-        cast_member_1 = CastMember(id=cast_member_id, name="Actor member", type=CastMemberType.ACTOR)
-        cast_member_2 = CastMember(id=cast_member_id, name="Actor member", type=CastMemberType.ACTOR)
+        cast_member_1 = CastMember(
+            id=cast_member_id, name="Actor member", type=CastMemberType.ACTOR
+        )
+        cast_member_2 = CastMember(
+            id=cast_member_id, name="Actor member", type=CastMemberType.ACTOR
+        )
 
         assert cast_member_1 == cast_member_2
 
@@ -60,7 +67,9 @@ class TestEquality:
             pass
 
         cast_member_id = uuid.uuid4()
-        cast_member = CastMember(id=cast_member_id, name="Actor member", type=CastMemberType.ACTOR)
+        cast_member = CastMember(
+            id=cast_member_id, name="Actor member", type=CastMemberType.ACTOR
+        )
         dummy = Dummy()
         dummy.id = cast_member_id
 

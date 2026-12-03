@@ -4,17 +4,15 @@ import pytest
 
 from src.core.category.domain.category import Category
 from src.core.category.domain.category_repository import CategoryRepository
-from src.core.category.infra.in_memory_category_repository import InMemoryCategoryRepository
+from src.core.category.infra.in_memory_category_repository import (
+    InMemoryCategoryRepository,
+)
 from src.django_project.category_app.repository import DjangoORMCategoryRepository
 
 
 @pytest.fixture(scope="function")
 def mock_category() -> callable:
-    def make_mock(
-        name: str,
-        description: str = "",
-        is_active: bool = True
-    ) -> Category:
+    def make_mock(name: str, description: str = "", is_active: bool = True) -> Category:
         return Category(
             name=name,
             description=description,
@@ -51,10 +49,7 @@ def mock_category_repository_with_data(
     mock_documentary_category,
 ) -> tuple[Category, Category, CategoryRepository]:
     repository = create_autospec(CategoryRepository)
-    repository.list.return_value = [
-        mock_movie_category,
-        mock_documentary_category
-    ]
+    repository.list.return_value = [mock_movie_category, mock_documentary_category]
 
     return mock_movie_category, mock_documentary_category, repository
 

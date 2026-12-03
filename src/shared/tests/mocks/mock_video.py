@@ -4,12 +4,11 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from src.core.video.domain.value_objects import ImageMedia, AudioVideoMedia
-from src.core.video.domain.value_objects import Rating
+from src.core.video.domain.repository import VideoRepository
+from src.core.video.domain.value_objects import AudioVideoMedia, ImageMedia, Rating
+from src.core.video.domain.video import Video
 from src.core.video.infra.in_memory_video_repository import InMemoryVideoRepository
 from src.django_project.video_app.repository import DjangoORMVideoRepository
-from src.core.video.domain.repository import VideoRepository
-from src.core.video.domain.video import Video
 
 
 @pytest.fixture
@@ -17,7 +16,7 @@ def mock_video(
     mock_movie_category,
     category_repository_with_data,
     genre_repository_with_data,
-    cast_member_repository_with_data
+    cast_member_repository_with_data,
 ) -> callable:
     def make_mock(
         title: str = "Mock Test Video",
@@ -63,7 +62,7 @@ def mock_video_without_media(
     mock_movie_category,
     category_repository_with_data,
     genre_repository_with_data,
-    cast_member_repository_with_data
+    cast_member_repository_with_data,
 ) -> Video:
     genre, _, _ = genre_repository_with_data
     cast_member, _, _ = cast_member_repository_with_data
@@ -82,8 +81,7 @@ def mock_video_without_media(
 
 
 @pytest.fixture
-def mock_video_without_association(
-) -> Video:
+def mock_video_without_association() -> Video:
     return Video(
         title="Sample Video",
         description="A test video",
@@ -131,5 +129,5 @@ def mock_create_video_valid_payload_without_media(
         "duration": 1.00,
         "categories": [str(mock_movie_category.id)],
         "genres": [str(genre.id)],
-        "cast_members": [str(cast_member.id)]
+        "cast_members": [str(cast_member.id)],
     }

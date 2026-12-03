@@ -1,8 +1,12 @@
 from dataclasses import dataclass
 from uuid import UUID
 
+from src.core._shared.application.list_response import (
+    ListInput,
+    ListOutput,
+    ListOutputMeta,
+)
 from src.core.category.domain.category_repository import CategoryRepository
-from src.core._shared.application.list_response import ListOutput, ListOutputMeta, ListInput
 
 
 @dataclass
@@ -38,7 +42,7 @@ class ListCategory:
                 )
                 for category in categories
             ],
-            key=lambda category: getattr(category, input.order_by)
+            key=lambda category: getattr(category, input.order_by),
         )
 
         categories_page = self.Output.paginate(
@@ -52,6 +56,6 @@ class ListCategory:
             meta=ListOutputMeta(
                 current_page=input.current_page,
                 per_page=input.per_page,
-                total=len(sorted_categories)
-            )
+                total=len(sorted_categories),
+            ),
         )

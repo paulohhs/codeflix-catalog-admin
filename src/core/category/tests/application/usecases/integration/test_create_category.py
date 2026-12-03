@@ -14,7 +14,7 @@ class TestCreateCategory:
     ):
         use_case = CreateCategory(repository=mock_im_category_repository)
         request = CreateCategoryRequest(
-            name="Test Category", 
+            name="Test Category",
             description="This is a test category",
             is_active=True,
         )

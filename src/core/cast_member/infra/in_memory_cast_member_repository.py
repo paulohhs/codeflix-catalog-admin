@@ -1,11 +1,11 @@
 from uuid import UUID
 
-from src.core.cast_member.domain.cast_member_repository import CastMemberRepository
 from src.core.cast_member.domain.cast_member import CastMember
+from src.core.cast_member.domain.cast_member_repository import CastMemberRepository
 
 
 class InMemoryCastMemberRepository(CastMemberRepository):
-    def __init__(self, cast_members = None):
+    def __init__(self, cast_members=None):
         self.cast_members = cast_members or []
 
     def save(self, cast_member: CastMember) -> None:
@@ -14,7 +14,7 @@ class InMemoryCastMemberRepository(CastMemberRepository):
     def get_by_id(self, id: UUID) -> CastMember | None:
         return next(
             (cast_member for cast_member in self.cast_members if cast_member.id == id),
-            None
+            None,
         )
 
     def delete(self, id: UUID) -> None:

@@ -22,13 +22,13 @@ class Genre(Entity):
     def validate(self):
         if not self.name:
             self.notification.add_error("name cannot be empty")
-        
+
         if len(self.name) > 255:
             self.notification.add_error("name must have less than 256 characters")
 
         if self.notification.has_errors:
             raise ValueError(self.notification.messages)
-    
+
     def change_name(self, name):
         self.name = name
 

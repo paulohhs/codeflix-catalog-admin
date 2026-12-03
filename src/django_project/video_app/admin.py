@@ -1,9 +1,9 @@
 from django.contrib import admin
 
 from src.django_project.video_app.models import (
-    Video,
     AudioVideoMedia,
     ImageMedia,
+    Video,
 )
 
 

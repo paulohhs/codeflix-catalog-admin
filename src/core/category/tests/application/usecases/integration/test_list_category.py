@@ -1,7 +1,7 @@
-from src.core.category.application.usecases.list_category import ListOutputMeta
 from src.core.category.application.usecases.list_category import (
     CategoryOutput,
     ListCategory,
+    ListOutputMeta,
 )
 
 
@@ -15,8 +15,7 @@ class TestListCategory:
 
         assert isinstance(response, ListCategory.Output)
         assert response == ListCategory.Output(
-            data=[],
-            meta=ListOutputMeta(current_page=1, per_page=2, total=0)
+            data=[], meta=ListOutputMeta(current_page=1, per_page=2, total=0)
         )
 
     def test_return_existing_categories(
@@ -46,7 +45,7 @@ class TestListCategory:
                     name=movie_category.name,
                     description=movie_category.description,
                     is_active=movie_category.is_active,
-                )
+                ),
             ],
-            meta=ListOutputMeta(current_page=1, per_page=2, total=2)
+            meta=ListOutputMeta(current_page=1, per_page=2, total=2),
         )

@@ -1,8 +1,10 @@
 import uuid
 from decimal import Decimal
 
+from src.core.video.application.use_cases.create_video_without_media import (
+    CreateVideoWithoutMedia,
+)
 from src.core.video.domain.value_objects import Rating
-from src.core.video.application.use_cases.create_video_without_media import CreateVideoWithoutMedia
 
 
 class TestCreateVideoWithoutMedia:

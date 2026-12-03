@@ -3,15 +3,15 @@ from pathlib import Path
 from uuid import UUID
 
 from src.core._shared.events.abstract_message_bus import AbstractMessageBus
-from src.core.video.application.events.integration_events import AudioVideoMediaUpdatedIntegrationEvent
-from src.core.video.domain.value_objects import MediaType
 from src.core._shared.infrastructure.storage.abstract_storage_service import (
     AbstractStorageService,
 )
-from src.core.video.domain.value_objects import MediaStatus
-from src.core.video.domain.value_objects import AudioVideoMedia
+from src.core.video.application.events.integration_events import (
+    AudioVideoMediaUpdatedIntegrationEvent,
+)
 from src.core.video.application.use_cases.exceptions import VideoNotFound
 from src.core.video.domain.repository import VideoRepository
+from src.core.video.domain.value_objects import AudioVideoMedia, MediaStatus, MediaType
 
 
 class UploadVideo:
@@ -41,7 +41,7 @@ class UploadVideo:
         self.storage_service.store(
             file_path=str(file_path),
             content=input.content,
-            content_type=input.content_type
+            content_type=input.content_type,
         )
 
         audio_video_media = AudioVideoMedia(
@@ -54,9 +54,11 @@ class UploadVideo:
         video.update_video_media(audio_video_media)
 
         self.video_repository.update(video)
-        self.message_bus.handle([
-            AudioVideoMediaUpdatedIntegrationEvent(
-                resource_id=f"{video.id}.{MediaType.VIDEO}",
-                file_path=str(file_path),
-            )
-        ])
+        self.message_bus.handle(
+            [
+                AudioVideoMediaUpdatedIntegrationEvent(
+                    resource_id=f"{video.id}.{MediaType.VIDEO}",
+                    file_path=str(file_path),
+                )
+            ]
+        )

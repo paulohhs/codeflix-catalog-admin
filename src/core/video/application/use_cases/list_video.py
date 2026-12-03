@@ -1,11 +1,14 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from decimal import Decimal
 from uuid import UUID
 
-from src.core.video.domain.value_objects import ImageMedia, AudioVideoMedia
-from src.core.video.domain.value_objects import Rating
+from src.core._shared.application.list_response import (
+    ListInput,
+    ListOutput,
+    ListOutputMeta,
+)
 from src.core.video.domain.repository import VideoRepository
-from src.core._shared.application.list_response import ListOutput, ListOutputMeta, ListInput
+from src.core.video.domain.value_objects import AudioVideoMedia, ImageMedia, Rating
 
 
 @dataclass
@@ -62,9 +65,10 @@ class ListVideo:
                     thumbnail_half=video.thumbnail_half,
                     trailer=video.trailer,
                     video=video.video,
-                ) for video in videos
+                )
+                for video in videos
             ],
-            key=lambda video: getattr(video, input.order_by)
+            key=lambda video: getattr(video, input.order_by),
         )
 
         genres_page = self.Output.paginate(
@@ -78,6 +82,6 @@ class ListVideo:
             meta=ListOutputMeta(
                 current_page=input.current_page,
                 per_page=input.per_page,
-                total=len(sorted_videos)
-            )
+                total=len(sorted_videos),
+            ),
         )

@@ -2,13 +2,12 @@ from unittest.mock import create_autospec
 
 import pytest
 
+from src.core.cast_member.domain.cast_member import CastMember, CastMemberType
 from src.core.cast_member.domain.cast_member_repository import CastMemberRepository
-from src.django_project.cast_member_app.repository import DjangoORMCastMemberRepository
-from src.core.cast_member.infra.in_memory_cast_member_repository import InMemoryCastMemberRepository
-from src.core.cast_member.domain.cast_member import (
-    CastMember,
-    CastMemberType
+from src.core.cast_member.infra.in_memory_cast_member_repository import (
+    InMemoryCastMemberRepository,
 )
+from src.django_project.cast_member_app.repository import DjangoORMCastMemberRepository
 
 
 @pytest.fixture(scope="function")

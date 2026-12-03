@@ -1,11 +1,11 @@
 from uuid import UUID
 
-from src.core.category.domain.category_repository import CategoryRepository
 from src.core.category.domain.category import Category
+from src.core.category.domain.category_repository import CategoryRepository
 
 
 class InMemoryCategoryRepository(CategoryRepository):
-    def __init__(self, categories = None):
+    def __init__(self, categories=None):
         self.categories = categories or []
 
     def save(self, category: Category) -> None:

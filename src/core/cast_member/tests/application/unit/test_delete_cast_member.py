@@ -2,7 +2,9 @@ import uuid
 
 import pytest
 
-from src.core.cast_member.application.use_cases.delete_cast_member import DeleteCastMember
+from src.core.cast_member.application.use_cases.delete_cast_member import (
+    DeleteCastMember,
+)
 from src.core.cast_member.application.use_cases.exceptions import CastMemberNotFound
 
 
@@ -11,11 +13,9 @@ class TestDeleteCastMember:
         self,
         mock_cast_member_repository_with_data,
     ):
-        (
-            cast_member,
-            _,
-            mock_cast_member_repository
-        ) = mock_cast_member_repository_with_data
+        (cast_member, _, mock_cast_member_repository) = (
+            mock_cast_member_repository_with_data
+        )
         mock_cast_member_repository.get_by_id.return_value = cast_member
 
         use_case = DeleteCastMember(repository=mock_cast_member_repository)

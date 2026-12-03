@@ -1,8 +1,8 @@
 from unittest.mock import create_autospec
 
+from src.core._shared.application.handlers import Handler
 from src.core._shared.events.event import Event
 from src.core._shared.events.message_bus import MessageBus
-from src.core._shared.application.handlers import Handler
 
 
 class DummyEvent(Event):

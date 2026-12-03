@@ -1,7 +1,6 @@
 import uuid
 
 import pytest
-
 from rest_framework import status
 
 
@@ -12,7 +11,7 @@ class TestCannotCreateVideo:
         mock_create_video_valid_payload_without_media,
         authenticated_api_client,
     ):
-        url = '/api/videos/'
+        url = "/api/videos/"
         api_client = authenticated_api_client
 
         # Invalid title
@@ -28,7 +27,9 @@ class TestCannotCreateVideo:
         mock_create_video_valid_payload_without_media["title"] = "title"
 
         # Category entity does not exist
-        mock_create_video_valid_payload_without_media["categories"] = [str(uuid.uuid4())]
+        mock_create_video_valid_payload_without_media["categories"] = [
+            str(uuid.uuid4())
+        ]
         create_response = api_client.post(
             url,
             data=mock_create_video_valid_payload_without_media,

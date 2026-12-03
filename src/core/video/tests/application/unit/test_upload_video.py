@@ -3,12 +3,16 @@ from unittest.mock import create_autospec
 
 import pytest
 
-from src.core.video.application.events.integration_events import AudioVideoMediaUpdatedIntegrationEvent
-from src.core.video.application.use_cases.exceptions import VideoNotFound
-from src.core.video.domain.value_objects import AudioVideoMedia, MediaStatus, MediaType
-from src.core.video.application.use_cases.upload_video import UploadVideo
-from src.core._shared.infrastructure.storage.abstract_storage_service import AbstractStorageService
 from src.core._shared.events.abstract_message_bus import AbstractMessageBus
+from src.core._shared.infrastructure.storage.abstract_storage_service import (
+    AbstractStorageService,
+)
+from src.core.video.application.events.integration_events import (
+    AudioVideoMediaUpdatedIntegrationEvent,
+)
+from src.core.video.application.use_cases.exceptions import VideoNotFound
+from src.core.video.application.use_cases.upload_video import UploadVideo
+from src.core.video.domain.value_objects import AudioVideoMedia, MediaStatus, MediaType
 
 
 @pytest.mark.django_db
@@ -47,14 +51,16 @@ class TestUploadVideo:
             raw_location=f"videos/{video.id}/video.mp4",
             encoded_location="",
             status=MediaStatus.PENDING,
-            media_type=MediaType.VIDEO
+            media_type=MediaType.VIDEO,
         )
-        mock_message_bus.handle.assert_called_once_with([
-            AudioVideoMediaUpdatedIntegrationEvent(
-                resource_id=f"{video.id}.{MediaType.VIDEO}",
-                file_path=f"videos/{video.id}/video.mp4",
-            )
-        ])
+        mock_message_bus.handle.assert_called_once_with(
+            [
+                AudioVideoMediaUpdatedIntegrationEvent(
+                    resource_id=f"{video.id}.{MediaType.VIDEO}",
+                    file_path=f"videos/{video.id}/video.mp4",
+                )
+            ]
+        )
 
     def test_when_video_does_not_exist_then_raise_error(
         self,

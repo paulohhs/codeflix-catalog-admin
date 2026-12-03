@@ -1,4 +1,5 @@
 import uuid
+
 import pytest
 
 from src.core.genre.application.use_cases.delete_genre import DeleteGenre
@@ -31,4 +32,3 @@ class TestDeleteGenre:
             use_case.execute(input=DeleteGenre.Input(id=uuid.uuid4()))
 
         mock_genre_repository.delete.assert_not_called
-        

@@ -2,7 +2,8 @@ from dataclasses import dataclass
 from uuid import UUID
 
 from src.core.cast_member.application.use_cases.exceptions import (
-    CastMemberNotFound, InvalidCastMember
+    CastMemberNotFound,
+    InvalidCastMember,
 )
 from src.core.cast_member.domain.cast_member import CastMemberType
 from src.core.cast_member.domain.cast_member_repository import CastMemberRepository

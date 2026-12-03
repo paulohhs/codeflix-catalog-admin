@@ -1,11 +1,11 @@
-import pytest
 import json
-import pika
 import time
 
+import pika
+import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
-from rest_framework.test import APIClient
 from rest_framework import status
+from rest_framework.test import APIClient
 
 
 @pytest.mark.django_db(transaction=True)
@@ -32,55 +32,57 @@ class TestUploadAudioVideoMediaProcessVideo:
             },
             "status": "COMPLETED",
         }
-        channel.basic_publish(exchange='', routing_key=QUEUE, body=json.dumps(message))
+        channel.basic_publish(exchange="", routing_key=QUEUE, body=json.dumps(message))
 
         print("Sent message")
         connection.close()
 
-    def test_upload_audio_video_media_process_video(self, authenticated_api_client: APIClient):
+    def test_upload_audio_video_media_process_video(
+        self, authenticated_api_client: APIClient
+    ):
         api_client = authenticated_api_client
 
         # Verifica que lista de categorias esta vazia
-        list_response = api_client.get('/api/categories/')
+        list_response = api_client.get("/api/categories/")
         assert list_response.data["data"] == []
 
         # Criar uma categoria
         create_response = api_client.post(
-            '/api/categories/',
+            "/api/categories/",
             data={
                 "name": "Movie",
                 "description": "Movie description",
-            }
+            },
         )
         assert create_response.status_code == status.HTTP_201_CREATED
         created_category_id = create_response.data["id"]
 
         # Verifica que lista de generos esta vazia
-        list_response = api_client.get('/api/genres/')
+        list_response = api_client.get("/api/genres/")
         assert list_response.data["data"] == []
 
         # Criar um genero com categoria
         create_response = api_client.post(
-            '/api/genres/',
+            "/api/genres/",
             data={
                 "name": "Comedy",
                 "categories": [str(created_category_id)],
-            }
+            },
         )
         assert create_response.status_code == status.HTTP_201_CREATED
         created_genre_id = create_response.data["id"]
 
         # Verifica que lista de cast members esta vazia
-        list_response = api_client.get('/api/cast_members/')
+        list_response = api_client.get("/api/cast_members/")
         assert list_response.data["data"] == []
 
         # Criar um cast member
         create_response = api_client.post(
-            '/api/cast_members/',
+            "/api/cast_members/",
             data={
                 "name": "Actor Member",
                 "type": "ACTOR",
-            }
+            },
         )
         assert create_response.status_code == status.HTTP_201_CREATED
         created_cast_member_id = create_response.data["id"]
@@ -102,19 +104,19 @@ class TestUploadAudioVideoMediaProcessVideo:
                 "duration": 1.00,
                 "categories": [str(created_category_id)],
                 "genres": [str(created_genre_id)],
-                "cast_members": [str(created_cast_member_id)]
+                "cast_members": [str(created_cast_member_id)],
             },
         )
         assert create_response.status_code == status.HTTP_201_CREATED
-        assert create_response.data['id']
+        assert create_response.data["id"]
 
-        created_video_id = create_response.data['id']
+        created_video_id = create_response.data["id"]
 
         # Faz upload de video_midia do video
         video_file_mock = SimpleUploadedFile(
             name="video.mp4",
             content=b"images/123123/video.mp4",
-            content_type="video/mp4"
+            content_type="video/mp4",
         )
         response = api_client.patch(
             f"/api/videos/{created_video_id}/",

@@ -14,10 +14,7 @@ class TestUpdateCategory:
         repository.get_by_id.return_value = movie_category
 
         use_case = UpdateCategory(repository=repository)
-        request = UpdateCategoryRequest(
-            id=movie_category.id,
-            name="Série"
-        )
+        request = UpdateCategoryRequest(id=movie_category.id, name="Série")
 
         use_case.execute(request=request)
 
@@ -35,8 +32,7 @@ class TestUpdateCategory:
 
         use_case = UpdateCategory(repository=repository)
         request = UpdateCategoryRequest(
-            id=movie_category.id,
-            description="Categoria para filmes"
+            id=movie_category.id, description="Categoria para filmes"
         )
 
         use_case.execute(request=request)
@@ -55,10 +51,7 @@ class TestUpdateCategory:
         repository.get_by_id.return_value = movie_category
 
         use_case = UpdateCategory(repository=repository)
-        request = UpdateCategoryRequest(
-            id=movie_category.id,
-            is_active=True
-        )
+        request = UpdateCategoryRequest(id=movie_category.id, is_active=True)
 
         use_case.execute(request=request)
 
@@ -74,10 +67,7 @@ class TestUpdateCategory:
         repository.get_by_id.return_value = movie_category
 
         use_case = UpdateCategory(repository=repository)
-        request = UpdateCategoryRequest(
-            id=movie_category.id,
-            is_active=False
-        )
+        request = UpdateCategoryRequest(id=movie_category.id, is_active=False)
 
         use_case.execute(request=request)
 

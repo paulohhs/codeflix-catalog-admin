@@ -2,16 +2,23 @@ from uuid import UUID
 
 from django.db import transaction
 
-from src.core.video.domain.value_objects import MediaStatus, MediaType
-from src.core.video.domain.value_objects import Rating
-from src.core.video.domain.value_objects import AudioVideoMedia
-from src.core.video.domain.video import Video
 from src.core.video.domain.repository import VideoRepository
-from src.core.video.domain.value_objects import ImageMedia
+from src.core.video.domain.value_objects import (
+    AudioVideoMedia,
+    ImageMedia,
+    MediaStatus,
+    MediaType,
+    Rating,
+)
+from src.core.video.domain.video import Video
+from src.django_project.video_app.models import (
+    AudioVideoMedia as AudioVideoMediaORM,
+)
+from src.django_project.video_app.models import (
+    ImageMedia as ImageMediaORM,
+)
 from src.django_project.video_app.models import (
     Video as VideoORM,
-    AudioVideoMedia as AudioVideoMediaORM,
-    ImageMedia as ImageMediaORM,
 )
 
 
@@ -74,7 +81,9 @@ class DjangoORMVideoRepository(VideoRepository):
             # Persist related medias if they exist in the entity
             video_model.banner = VideoModelMapper.image_to_model(video.banner)
             video_model.thumbnail = VideoModelMapper.image_to_model(video.thumbnail)
-            video_model.thumbnail_half = VideoModelMapper.image_to_model(video.thumbnail_half)
+            video_model.thumbnail_half = VideoModelMapper.image_to_model(
+                video.thumbnail_half
+            )
             video_model.trailer = VideoModelMapper.audio_video_to_model(video.trailer)
             video_model.video = VideoModelMapper.audio_video_to_model(video.video)
             self._save_medias(video_model)
@@ -95,6 +104,7 @@ class DjangoORMVideoRepository(VideoRepository):
 
             video_model.save()
 
+
 class VideoModelMapper:
     @staticmethod
     def image_to_model(media: ImageMedia | None) -> ImageMediaORM | None:
@@ -108,7 +118,9 @@ class VideoModelMapper:
         )
 
     @staticmethod
-    def audio_video_to_model(media: AudioVideoMedia | None) -> AudioVideoMediaORM | None:
+    def audio_video_to_model(
+        media: AudioVideoMedia | None,
+    ) -> AudioVideoMediaORM | None:
         if media is None:
             return None
         return AudioVideoMediaORM(
@@ -120,9 +132,7 @@ class VideoModelMapper:
         )
 
     @staticmethod
-    def image_to_entity(
-        image_model: ImageMediaORM | None
-    ) -> ImageMedia | None:
+    def image_to_entity(image_model: ImageMediaORM | None) -> ImageMedia | None:
         if not image_model:
             return None
 
@@ -133,7 +143,7 @@ class VideoModelMapper:
 
     @staticmethod
     def audio_video_to_entity(
-        audio_video_model: AudioVideoMediaORM | None
+        audio_video_model: AudioVideoMediaORM | None,
     ) -> AudioVideoMedia | None:
         if not audio_video_model:
             return None
@@ -143,7 +153,7 @@ class VideoModelMapper:
             raw_location=audio_video_model.raw_location,
             encoded_location=audio_video_model.encoded_location,
             status=MediaStatus(audio_video_model.status),
-            media_type=MediaType.VIDEO
+            media_type=MediaType.VIDEO,
         )
 
     @staticmethod
@@ -169,12 +179,8 @@ class VideoModelMapper:
             cast_members=set(model.cast_members.values_list("id", flat=True)),
         )
 
-        video.banner = VideoModelMapper.image_to_entity(
-            image_model=model.banner
-        )
-        video.thumbnail = VideoModelMapper.image_to_entity(
-            image_model=model.thumbnail
-        )
+        video.banner = VideoModelMapper.image_to_entity(image_model=model.banner)
+        video.thumbnail = VideoModelMapper.image_to_entity(image_model=model.thumbnail)
         video.thumbnail_half = VideoModelMapper.image_to_entity(
             image_model=model.thumbnail_half
         )

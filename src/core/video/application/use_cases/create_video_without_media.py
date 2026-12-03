@@ -2,18 +2,17 @@ from dataclasses import dataclass
 from decimal import Decimal
 from uuid import UUID
 
+from src.core._shared.domain.notification import Notification
+from src.core.cast_member.domain.cast_member_repository import CastMemberRepository
+from src.core.category.domain.category_repository import CategoryRepository
+from src.core.genre.domain.genre_repository import GenreRepository
 from src.core.video.application.use_cases.exceptions import (
     InvalidVideo,
     RelatedEntitiesNotFound,
 )
-from src.core._shared.domain.notification import Notification
 from src.core.video.domain.repository import VideoRepository
 from src.core.video.domain.value_objects import Rating
 from src.core.video.domain.video import Video
-from src.core.cast_member.domain.cast_member_repository import CastMemberRepository
-from src.core.category.domain.category_repository import CategoryRepository
-from src.core.genre.domain.genre_repository import GenreRepository
-
 
 
 class CreateVideoWithoutMedia:
@@ -97,6 +96,8 @@ class CreateVideoWithoutMedia:
         input: Input,
         notification: Notification,
     ) -> None:
-        cast_members = {cast_member.id for cast_member in self.cast_member_repository.list()}
+        cast_members = {
+            cast_member.id for cast_member in self.cast_member_repository.list()
+        }
         if not input.cast_members.issubset(cast_members):
             notification.add_error("Cast Members with provided IDs not found")

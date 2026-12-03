@@ -1,12 +1,13 @@
 import uuid
+
 import pytest
 
+from src.core._shared.application.list_response import ListOutputMeta
 from src.core.genre.application.use_cases.list_genre import (
-    ListGenre,
     GenreOutput,
+    ListGenre,
 )
 from src.core.genre.domain.genre import Genre
-from src.core._shared.application.list_response import ListOutputMeta
 
 
 class TestListGenre:
@@ -17,10 +18,7 @@ class TestListGenre:
         category_id_1 = uuid.uuid4()
         category_id_2 = uuid.uuid4()
 
-        genre_terror = Genre(
-            name="Terror",
-            categories={category_id_1, category_id_2}
-        )
+        genre_terror = Genre(name="Terror", categories={category_id_1, category_id_2})
         genre_comedy = Genre(name="Comedy")
         mock_genre_repository.list.return_value = [genre_terror, genre_comedy]
 
@@ -40,19 +38,16 @@ class TestListGenre:
                     name=genre_terror.name,
                     is_active=genre_terror.is_active,
                     categories=genre_terror.categories,
-                )
+                ),
             ],
-            meta = ListOutputMeta(
+            meta=ListOutputMeta(
                 current_page=1,
                 per_page=2,
                 total=2,
-            )
+            ),
         )
 
-    @pytest.mark.parametrize(
-        "current_page",
-        [1, 2, 3]
-    )
+    @pytest.mark.parametrize("current_page", [1, 2, 3])
     def test_genres_listed_are_sorted_and_paginated(
         self,
         current_page: int,
@@ -89,9 +84,11 @@ class TestListGenre:
         ]
 
         use_case = ListGenre(repository=mock_genre_repository)
-        output = use_case.execute(input=ListGenre.Input(
-            current_page=current_page,
-        ))
+        output = use_case.execute(
+            input=ListGenre.Input(
+                current_page=current_page,
+            )
+        )
 
         assert output == ListGenre.Output(
             data=expected_data,
@@ -99,7 +96,7 @@ class TestListGenre:
                 current_page=current_page,
                 per_page=2,
                 total=5,
-            )
+            ),
         )
 
     def test_when_genre_doesnt_exist_return_empty_data(

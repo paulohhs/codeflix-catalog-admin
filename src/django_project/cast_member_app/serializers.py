@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from src.core.cast_member.domain.cast_member import CastMemberType
-from src.django_project.shared.serializers import ListResponseSerializer, IdSerializer
+from src.django_project.shared.serializers import IdSerializer, ListResponseSerializer
 
 
 class CastMemberOutputSerializer(IdSerializer):

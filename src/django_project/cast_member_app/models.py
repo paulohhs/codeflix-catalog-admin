@@ -10,9 +10,7 @@ class CastMember(models.Model):
 
     id = models.UUIDField(primary_key=True, editable=False, default=uuid4)
     name = models.CharField(max_length=255)
-    type = models.CharField(choices=[
-        (t.value, t.name) for t in CastMemberType
-    ])
+    type = models.CharField(choices=[(t.value, t.name) for t in CastMemberType])
 
     class Meta:
-        db_table = 'cast_member'
+        db_table = "cast_member"

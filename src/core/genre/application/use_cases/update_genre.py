@@ -2,18 +2,18 @@ from dataclasses import dataclass
 from uuid import UUID
 
 from src.core.category.domain.category_repository import CategoryRepository
-from src.core.genre.domain.genre_repository import GenreRepository
 from src.core.genre.application.use_cases.exceptions import (
-    GenreNotFound, 
-    InvalidGenre, 
-    RelatedCategoriesNotFound
+    GenreNotFound,
+    InvalidGenre,
+    RelatedCategoriesNotFound,
 )
+from src.core.genre.domain.genre_repository import GenreRepository
 
 
 class UpdateGenre:
     def __init__(
-        self, 
-        repository: GenreRepository, 
+        self,
+        repository: GenreRepository,
         category_repository: CategoryRepository,
     ):
         self.repository = repository
@@ -33,7 +33,7 @@ class UpdateGenre:
             raise GenreNotFound("Genre not found")
 
         category_ids = {category.id for category in self.category_repository.list()}
-        
+
         if not input.categories.issubset(category_ids):
             raise RelatedCategoriesNotFound(
                 f"Categories not found: {input.categories - category_ids}"

@@ -1,5 +1,5 @@
-from abc import ABC, abstractmethod
-from dataclasses import dataclass, asdict
+from abc import ABC
+from dataclasses import asdict, dataclass
 from typing import TypeVar
 
 
@@ -20,4 +20,4 @@ class Event(ABC):
         return self.__str__()
 
 
-TEvent = TypeVar('TEvent', bound=Event)
+TEvent = TypeVar("TEvent", bound=Event)

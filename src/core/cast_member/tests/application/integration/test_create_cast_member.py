@@ -2,11 +2,14 @@ import uuid
 
 import pytest
 
-from src.core.cast_member.domain.cast_member import CastMemberType, CastMember
-from src.core.cast_member.infra.in_memory_cast_member_repository import InMemoryCastMemberRepository
-
-from src.core.cast_member.application.use_cases.create_cast_member import CreateCastMember
+from src.core.cast_member.application.use_cases.create_cast_member import (
+    CreateCastMember,
+)
 from src.core.cast_member.application.use_cases.exceptions import InvalidCastMember
+from src.core.cast_member.domain.cast_member import CastMember, CastMemberType
+from src.core.cast_member.infra.in_memory_cast_member_repository import (
+    InMemoryCastMemberRepository,
+)
 
 
 class TestCreateCastMember:
@@ -23,7 +26,9 @@ class TestCreateCastMember:
             use_case.execute(input=input)
 
         input.name = "a" * 256
-        with pytest.raises(InvalidCastMember, match="name must have less than 256 characters"):
+        with pytest.raises(
+            InvalidCastMember, match="name must have less than 256 characters"
+        ):
             use_case.execute(input=input)
 
         input.name = "Test Member"

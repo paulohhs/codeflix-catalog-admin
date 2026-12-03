@@ -1,4 +1,5 @@
 import uuid
+
 import pytest
 
 from src.core.genre.application.use_cases.exceptions import (
@@ -19,13 +20,13 @@ class TestUpdateGenre:
 
         use_case = UpdateGenre(
             repository=mock_genre_repository,
-            category_repository=mock_category_repository_with_categories
+            category_repository=mock_category_repository_with_categories,
         )
         input = UpdateGenre.Input(
             id=uuid.uuid4(),
             name="Comedy",
             is_active=True,
-            categories={uuid.uuid4(), uuid.uuid4()}
+            categories={uuid.uuid4(), uuid.uuid4()},
         )
 
         with pytest.raises(GenreNotFound):
@@ -42,7 +43,9 @@ class TestUpdateGenre:
 
         movie_category = mock_category(name="Movie")
         documentary_category = mock_category(name="Documentary")
-        category_repository = mock_category_repository_with_categories(categories=[movie_category])
+        category_repository = mock_category_repository_with_categories(
+            categories=[movie_category]
+        )
 
         use_case = UpdateGenre(
             repository=genre_repository,
@@ -52,7 +55,7 @@ class TestUpdateGenre:
             id=genre.id,
             name="Terror",
             is_active=True,
-            categories={documentary_category.id}
+            categories={documentary_category.id},
         )
         with pytest.raises(RelatedCategoriesNotFound):
             use_case.execute(input=input)
@@ -63,18 +66,15 @@ class TestUpdateGenre:
         mock_genre_repository_with_data,
         mock_category_repository_with_data,
     ):
-        (
-            movie_category,
-            documentary_category,
-            category_repository
-        ) = mock_category_repository_with_data
+        (movie_category, documentary_category, category_repository) = (
+            mock_category_repository_with_data
+        )
 
         genre, _, genre_repository = mock_genre_repository_with_data
         genre_repository.get_by_id.return_value = genre
 
         use_case = UpdateGenre(
-            repository=genre_repository,
-            category_repository=category_repository
+            repository=genre_repository, category_repository=category_repository
         )
 
         # Nome vazio não é permitido
@@ -82,7 +82,7 @@ class TestUpdateGenre:
             id=genre.id,
             name="",
             is_active=True,
-            categories={movie_category.id, documentary_category.id}
+            categories={movie_category.id, documentary_category.id},
         )
         with pytest.raises(InvalidGenre):
             use_case.execute(input=input)
@@ -97,33 +97,30 @@ class TestUpdateGenre:
         self,
         mock_category,
         mock_genre_repository_with_data,
-        mock_category_repository_with_data
+        mock_category_repository_with_data,
     ):
-        (
-            movie_category,
-            documentary_category,
-            category_repository
-        ) = mock_category_repository_with_data
+        (movie_category, documentary_category, category_repository) = (
+            mock_category_repository_with_data
+        )
 
         genre, _, genre_repository = mock_genre_repository_with_data
         genre_repository.get_by_id.return_value = genre
 
         use_case = UpdateGenre(
-            repository=genre_repository,
-            category_repository=category_repository
+            repository=genre_repository, category_repository=category_repository
         )
 
         input = UpdateGenre.Input(
             id=genre.id,
             name="Terror",
             is_active=False,
-            categories={movie_category.id, documentary_category.id}
+            categories={movie_category.id, documentary_category.id},
         )
 
         assert genre.name == "Comedy"
         assert genre.is_active is True
         assert genre.categories == set()
-        
+
         use_case.execute(input=input)
 
         assert genre.name == "Terror"
@@ -142,49 +139,43 @@ class TestUpdateGenre:
         serie_category = mock_category("Serie")
         novel_category = mock_category(name="Novel")
         cartoon_category = mock_category(name="Cartoon")
-        category_repository = mock_category_repository_with_categories(categories=[
-            movie_category,
-            documentary_category,
-            serie_category,
-            novel_category,
-            cartoon_category,
-        ])
-        
+        category_repository = mock_category_repository_with_categories(
+            categories=[
+                movie_category,
+                documentary_category,
+                serie_category,
+                novel_category,
+                cartoon_category,
+            ]
+        )
+
         genre = mock_genre_with_categories(
             name="Comedy",
-            categories={
-                movie_category.id, 
-                serie_category.id, 
-                documentary_category.id
-            }
+            categories={movie_category.id, serie_category.id, documentary_category.id},
         )
         mock_genre_repository.get_by_id.return_value = genre
 
         use_case = UpdateGenre(
-            repository=mock_genre_repository,
-            category_repository=category_repository
+            repository=mock_genre_repository, category_repository=category_repository
         )
 
         input = UpdateGenre.Input(
             id=genre.id,
             name="Terror",
             is_active=False,
-            categories={novel_category.id, cartoon_category.id}
+            categories={novel_category.id, cartoon_category.id},
         )
 
         assert genre.name == "Comedy"
         assert genre.is_active is True
         assert genre.categories == {
             movie_category.id,
-            documentary_category.id, 
+            documentary_category.id,
             serie_category.id,
         }
-        
+
         use_case.execute(input=input)
 
         assert genre.name == "Terror"
         assert genre.is_active is False
-        assert genre.categories == {
-            novel_category.id, 
-            cartoon_category.id
-        }
+        assert genre.categories == {novel_category.id, cartoon_category.id}

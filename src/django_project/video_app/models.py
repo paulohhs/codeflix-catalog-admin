@@ -21,20 +21,40 @@ class Video(models.Model):
 
     categories = models.ManyToManyField("category_app.Category", related_name="videos")
     genres = models.ManyToManyField("genre_app.Genre", related_name="videos")
-    cast_members = models.ManyToManyField("cast_member_app.CastMember", related_name="videos")
+    cast_members = models.ManyToManyField(
+        "cast_member_app.CastMember", related_name="videos"
+    )
 
-    banner = models.OneToOneField("ImageMedia", null=True, blank=True, on_delete=models.SET_NULL)
+    banner = models.OneToOneField(
+        "ImageMedia", null=True, blank=True, on_delete=models.SET_NULL
+    )
     thumbnail = models.OneToOneField(
-        "ImageMedia", null=True, blank=True, related_name="video_thumbnail", on_delete=models.SET_NULL
+        "ImageMedia",
+        null=True,
+        blank=True,
+        related_name="video_thumbnail",
+        on_delete=models.SET_NULL,
     )
     thumbnail_half = models.OneToOneField(
-        "ImageMedia", null=True, blank=True, related_name="video_thumbnail_half", on_delete=models.SET_NULL
+        "ImageMedia",
+        null=True,
+        blank=True,
+        related_name="video_thumbnail_half",
+        on_delete=models.SET_NULL,
     )
     trailer = models.OneToOneField(
-        "AudioVideoMedia", null=True, blank=True, related_name="video_trailer", on_delete=models.SET_NULL
+        "AudioVideoMedia",
+        null=True,
+        blank=True,
+        related_name="video_trailer",
+        on_delete=models.SET_NULL,
     )
     video = models.OneToOneField(
-        "AudioVideoMedia", null=True, blank=True, related_name="video_media", on_delete=models.SET_NULL
+        "AudioVideoMedia",
+        null=True,
+        blank=True,
+        related_name="video_media",
+        on_delete=models.SET_NULL,
     )
 
 

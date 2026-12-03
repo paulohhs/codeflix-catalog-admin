@@ -1,9 +1,9 @@
 from dataclasses import dataclass
 from uuid import UUID
 
-from src.core.category.domain.category_repository import CategoryRepository
 from src.core.category.application.usecases.exceptions import InvalidCategoryData
 from src.core.category.domain.category import Category
+from src.core.category.domain.category_repository import CategoryRepository
 
 
 @dataclass
@@ -25,8 +25,8 @@ class CreateCategory:
     def execute(self, request: CreateCategoryRequest) -> CreateCategoryResponse:
         try:
             category = Category(
-                name=request.name, 
-                description=request.description, 
+                name=request.name,
+                description=request.description,
                 is_active=request.is_active,
             )
         except ValueError as err:

@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from uuid import UUID
 
-from src.core.genre.domain.genre_repository import GenreRepository
 from src.core.genre.application.use_cases.exceptions import GenreNotFound
+from src.core.genre.domain.genre_repository import GenreRepository
 
 
 class DeleteGenre:

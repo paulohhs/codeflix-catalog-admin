@@ -1,6 +1,5 @@
 from dataclasses import dataclass
-from enum import Enum, unique, StrEnum
-from uuid import UUID
+from enum import Enum, StrEnum, unique
 
 
 @dataclass(frozen=True)

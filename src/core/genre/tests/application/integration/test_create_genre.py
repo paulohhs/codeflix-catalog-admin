@@ -1,4 +1,5 @@
 import uuid
+
 import pytest
 
 from src.core.genre.application.use_cases.create_genre import CreateGenre
@@ -11,19 +12,16 @@ class TestCreateGenre:
         mock_im_genre_repository,
         mock_im_category_repository_with_data,
     ):
-        (
-            movie_category,
-            documentary_category,
-            category_repository
-        ) = mock_im_category_repository_with_data
+        (movie_category, documentary_category, category_repository) = (
+            mock_im_category_repository_with_data
+        )
 
         use_case = CreateGenre(
             repository=mock_im_genre_repository,
             category_repository=category_repository,
         )
         input = CreateGenre.Input(
-            name="Action",
-            categories={movie_category.id, documentary_category.id}
+            name="Action", categories={movie_category.id, documentary_category.id}
         )
 
         output = use_case.execute(input=input)
@@ -41,13 +39,10 @@ class TestCreateGenre:
     ):
         use_case = CreateGenre(
             repository=mock_im_genre_repository,
-            category_repository=mock_im_category_repository
+            category_repository=mock_im_category_repository,
         )
         category_id = uuid.uuid4()
-        input = CreateGenre.Input(
-            name="Comedy",
-            categories={category_id}
-        )
+        input = CreateGenre.Input(name="Comedy", categories={category_id})
 
         with pytest.raises(RelatedCategoriesNotFound) as exc_info:
             use_case.execute(input=input)
@@ -61,7 +56,7 @@ class TestCreateGenre:
     ):
         use_case = CreateGenre(
             repository=mock_im_genre_repository,
-            category_repository=mock_im_category_repository
+            category_repository=mock_im_category_repository,
         )
         input = CreateGenre.Input(name="Comedy")
 

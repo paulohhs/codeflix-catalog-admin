@@ -1,8 +1,12 @@
 import uuid
+
 import pytest
 
 from src.core.genre.application.use_cases.create_genre import CreateGenre
-from src.core.genre.application.use_cases.exceptions import InvalidGenre, RelatedCategoriesNotFound
+from src.core.genre.application.use_cases.exceptions import (
+    InvalidGenre,
+    RelatedCategoriesNotFound,
+)
 from src.core.genre.domain.genre import Genre
 
 
@@ -14,13 +18,10 @@ class TestCreateGenre:
     ):
         use_case = CreateGenre(
             repository=mock_genre_repository,
-            category_repository=mock_category_repository
+            category_repository=mock_category_repository,
         )
         category_id = uuid.uuid4()
-        input = CreateGenre.Input(
-            name="Comedy",
-            categories={category_id}
-        )
+        input = CreateGenre.Input(name="Comedy", categories={category_id})
 
         with pytest.raises(RelatedCategoriesNotFound) as exc_info:
             use_case.execute(input=input)
@@ -34,13 +35,9 @@ class TestCreateGenre:
     ):
         movie_category, _, category_repository = mock_category_repository_with_data
         use_case = CreateGenre(
-            repository=mock_genre_repository,
-            category_repository=category_repository
+            repository=mock_genre_repository, category_repository=category_repository
         )
-        input = CreateGenre.Input(
-            name="",
-            categories={movie_category.id}
-        )
+        input = CreateGenre.Input(name="", categories={movie_category.id})
 
         with pytest.raises(InvalidGenre, match="name cannot be empty"):
             use_case.execute(input=input)
@@ -50,18 +47,14 @@ class TestCreateGenre:
         mock_category_repository_with_data,
         mock_genre_repository,
     ):
-        (
-            movie_category,
-            documentary_category,
-            category_repository
-        ) = mock_category_repository_with_data
+        (movie_category, documentary_category, category_repository) = (
+            mock_category_repository_with_data
+        )
         use_case = CreateGenre(
-            repository=mock_genre_repository,
-            category_repository=category_repository
+            repository=mock_genre_repository, category_repository=category_repository
         )
         input = CreateGenre.Input(
-            name="Comedy",
-            categories={movie_category.id, documentary_category.id}
+            name="Comedy", categories={movie_category.id, documentary_category.id}
         )
 
         output = use_case.execute(input=input)
@@ -72,7 +65,7 @@ class TestCreateGenre:
                 id=output.id,
                 name="Comedy",
                 is_active=True,
-                categories={movie_category.id, documentary_category.id}
+                categories={movie_category.id, documentary_category.id},
             )
         )
 
@@ -83,7 +76,7 @@ class TestCreateGenre:
     ):
         use_case = CreateGenre(
             repository=mock_genre_repository,
-            category_repository=mock_category_repository
+            category_repository=mock_category_repository,
         )
         input = CreateGenre.Input(name="Comedy")
 
@@ -91,10 +84,5 @@ class TestCreateGenre:
 
         assert isinstance(output.id, uuid.UUID)
         mock_genre_repository.save.assert_called_once_with(
-            Genre(
-                id=output.id,
-                name="Comedy",
-                is_active=True,
-                categories=set()
-            )
+            Genre(id=output.id, name="Comedy", is_active=True, categories=set())
         )

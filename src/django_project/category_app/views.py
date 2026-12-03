@@ -1,27 +1,28 @@
 from uuid import UUID
 
 from rest_framework import viewsets
-from rest_framework.response import Response
 from rest_framework.request import Request
+from rest_framework.response import Response
 from rest_framework.status import (
     HTTP_200_OK,
     HTTP_201_CREATED,
     HTTP_204_NO_CONTENT,
-    HTTP_404_NOT_FOUND,
     HTTP_400_BAD_REQUEST,
+    HTTP_404_NOT_FOUND,
 )
 
-from src.django_project.permissions import IsAdmin, IsAuthenticated
-from src.core.category.application.usecases.exceptions import InvalidCategoryData
 from src.core.category.application.usecases.create_category import (
     CreateCategory,
-    CreateCategoryRequest
+    CreateCategoryRequest,
 )
 from src.core.category.application.usecases.delete_category import (
     DeleteCategory,
     DeleteCategoryRequest,
 )
-from src.core.category.application.usecases.exceptions import CategoryNotFound
+from src.core.category.application.usecases.exceptions import (
+    CategoryNotFound,
+    InvalidCategoryData,
+)
 from src.core.category.application.usecases.get_category import (
     GetCategory,
     GetCategoryRequest,
@@ -29,20 +30,21 @@ from src.core.category.application.usecases.get_category import (
 from src.core.category.application.usecases.list_category import (
     ListCategory,
 )
-from src.django_project.category_app.repository import DjangoORMCategoryRepository
 from src.core.category.application.usecases.update_category import (
-    UpdateCategory, 
+    UpdateCategory,
     UpdateCategoryRequest,
 )
+from src.django_project.category_app.repository import DjangoORMCategoryRepository
 from src.django_project.category_app.serializers import (
     CreateCategoryRequestSerializer,
     CreateCategoryResponseSerializer,
     DeleteCategoryRequestSerializer,
-    ListCategoryResponseSerializer, 
+    ListCategoryResponseSerializer,
     RetrieveCategoryRequestSerializer,
     RetrieveCategoryResponseSerializer,
-    UpdateCategoryRequestSerializer
+    UpdateCategoryRequestSerializer,
 )
+from src.django_project.permissions import IsAdmin, IsAuthenticated
 
 
 class CategoryViewSet(viewsets.ViewSet):
@@ -79,10 +81,7 @@ class CategoryViewSet(viewsets.ViewSet):
 
         category_output = RetrieveCategoryResponseSerializer(instance=result)
 
-        return Response(
-            status=HTTP_200_OK,
-            data=category_output.data
-        )
+        return Response(status=HTTP_200_OK, data=category_output.data)
 
     def create(self, request: Request) -> Response:
         serializer = CreateCategoryRequestSerializer(data=request.data)
@@ -94,10 +93,7 @@ class CategoryViewSet(viewsets.ViewSet):
         try:
             output = use_case.execute(request=input)
         except InvalidCategoryData as err:
-            return Response(
-                status=HTTP_400_BAD_REQUEST,
-                data={"error": str(err)}
-            )
+            return Response(status=HTTP_400_BAD_REQUEST, data={"error": str(err)})
 
         return Response(
             status=HTTP_201_CREATED,
@@ -115,7 +111,7 @@ class CategoryViewSet(viewsets.ViewSet):
 
         input = UpdateCategoryRequest(**serializer.validated_data)
         use_case = UpdateCategory(repository=DjangoORMCategoryRepository())
-        
+
         try:
             use_case.execute(request=input)
         except CategoryNotFound:
@@ -137,7 +133,7 @@ class CategoryViewSet(viewsets.ViewSet):
 
         return Response(status=HTTP_204_NO_CONTENT)
 
-    def partial_update(self, request: Request, pk: UUID=None) -> Response:
+    def partial_update(self, request: Request, pk: UUID = None) -> Response:
         serializer = UpdateCategoryRequestSerializer(
             data={
                 **request.data,
@@ -149,7 +145,7 @@ class CategoryViewSet(viewsets.ViewSet):
 
         input = UpdateCategoryRequest(**serializer.validated_data)
         use_case = UpdateCategory(repository=DjangoORMCategoryRepository())
-        
+
         try:
             use_case.execute(request=input)
         except CategoryNotFound:

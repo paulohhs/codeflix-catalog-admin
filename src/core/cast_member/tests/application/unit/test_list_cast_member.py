@@ -1,10 +1,10 @@
 import pytest
 
-from src.core.cast_member.application.use_cases.list_cast_member import (
-    ListCastMember,
-    CastMemberOutput,
-)
 from src.core._shared.application.list_response import ListOutputMeta
+from src.core.cast_member.application.use_cases.list_cast_member import (
+    CastMemberOutput,
+    ListCastMember,
+)
 
 
 class TestListCastMember:
@@ -15,7 +15,7 @@ class TestListCastMember:
             ("name", 2),
             ("type", 1),
             ("type", 2),
-        ]
+        ],
     )
     def test_list_cast_members(
         self,
@@ -55,22 +55,21 @@ class TestListCastMember:
                 id=cast_member.id,
                 name=cast_member.name,
                 type=cast_member.type,
-            ) for cast_member in expected_data_per_page[current_page]
+            )
+            for cast_member in expected_data_per_page[current_page]
         ]
 
         use_case = ListCastMember(repository=cast_member_repository)
-        output = use_case.execute(input=ListCastMember.Input(
-            order_by=order_by,
-            current_page=current_page,
-        ))
+        output = use_case.execute(
+            input=ListCastMember.Input(
+                order_by=order_by,
+                current_page=current_page,
+            )
+        )
 
         assert output == ListCastMember.Output(
             data=expected_data,
-            meta=ListOutputMeta(
-                current_page=current_page,
-                per_page=2,
-                total=4
-            )
+            meta=ListOutputMeta(current_page=current_page, per_page=2, total=4),
         )
 
     def test_when_cast_mesmber_doesnt_exist_return_empty_data(

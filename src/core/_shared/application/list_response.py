@@ -1,7 +1,6 @@
 from abc import ABC
 from dataclasses import dataclass, field
-from typing import TypeVar, Generic
-
+from typing import Generic, TypeVar
 
 T = TypeVar("T")
 DEFAULT_PAGINATION_SIZE = 2
@@ -33,4 +32,4 @@ class ListOutput(Generic[T], ABC):
         current_page: int,
     ) -> list:
         page_offset = (current_page - 1) * per_page
-        return objects[page_offset:page_offset + per_page]
+        return objects[page_offset : page_offset + per_page]

@@ -70,9 +70,7 @@ class TestList:
 
         videos_model = video_repository.list()
         assert len(videos_model) == 1
-        assert videos_model == [
-            mock_video_without_media
-        ]
+        assert videos_model == [mock_video_without_media]
 
 
 @pytest.mark.django_db
@@ -99,7 +97,9 @@ class TestUpdate:
         genre_repository.save(genre)
         new_genres = {genre.id}
 
-        cast_member = mock_cast_member(name="New Cast Member", type=CastMemberType.ACTOR)
+        cast_member = mock_cast_member(
+            name="New Cast Member", type=CastMemberType.ACTOR
+        )
         cast_member_repository.save(cast_member)
         new_cast_members = {cast_member.id}
 

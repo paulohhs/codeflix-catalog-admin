@@ -1,20 +1,14 @@
 import uuid
 
-from rest_framework import status
-from rest_framework.test import APIClient
-
 import pytest
+from rest_framework import status
 
-from shared.tests.mocks.mock_category import mock_documentary_category, mock_movie_category
 from src.django_project.genre_app.models import Genre as GenreORM
 
 
 @pytest.mark.django_db
 class TestListAPI:
-    @pytest.mark.parametrize(
-        "current_page",
-        [1, 2, 3]
-    )
+    @pytest.mark.parametrize("current_page", [1, 2, 3])
     def test_list_genres_and_categories(
         self,
         mock_genre,
@@ -37,7 +31,7 @@ class TestListAPI:
         expected_data_per_page = {
             1: [genre_cartoon, mock_comedy_genre],
             2: [mock_drama_genre, genre_novel],
-            3: [genre_romance]
+            3: [genre_romance],
         }
 
         expected_response = {
@@ -46,16 +40,17 @@ class TestListAPI:
                     "id": str(genre.id),
                     "name": genre.name,
                     "is_active": genre.is_active,
-                    "categories": [
-                        str(category) for category in genre.categories
-                    ] if len(genre.categories) > 0 else [],
-                } for genre in expected_data_per_page[current_page]
+                    "categories": [str(category) for category in genre.categories]
+                    if len(genre.categories) > 0
+                    else [],
+                }
+                for genre in expected_data_per_page[current_page]
             ],
             "meta": {
                 "current_page": current_page,
                 "per_page": 2,
                 "total": 5,
-            }
+            },
         }
 
         url = f"/api/genres/?current_page={current_page}"
@@ -191,7 +186,9 @@ class TestUpdateAPI:
         assert response.status_code == status.HTTP_400_BAD_REQUEST
         assert "Categories not found" in response.data["error"]
 
-    def test_when_genre_does_not_exist_then_return_404(self, authenticated_api_client) -> None:
+    def test_when_genre_does_not_exist_then_return_404(
+        self, authenticated_api_client
+    ) -> None:
         url = f"/api/genres/{str(uuid.uuid4())}/"
         data = {
             "name": "Romance",

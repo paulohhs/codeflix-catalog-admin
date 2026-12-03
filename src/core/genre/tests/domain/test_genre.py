@@ -1,11 +1,16 @@
-import pytest
-from uuid import UUID
 import uuid
+from uuid import UUID
+
+import pytest
+
 from src.core.genre.domain.genre import Genre
+
 
 class TestGenre:
     def test_name_is_required(self):
-        with pytest.raises(TypeError, match="missing 1 required positional argument: 'name'"):
+        with pytest.raises(
+            TypeError, match="missing 1 required positional argument: 'name'"
+        ):
             Genre()
 
     def test_name_must_have_less_than_256_characters(self):
@@ -40,7 +45,7 @@ class TestGenre:
 
         genre = Genre(
             id=genre_id,
-            name="Comedy", 
+            name="Comedy",
             is_active=False,
             categories=categories,
         )
@@ -57,11 +62,7 @@ class TestGenre:
 
     def test_genre_repr_representation(self):
         genre_id = uuid.uuid4()
-        genre = Genre(
-            id=genre_id,
-            name="Comedy",
-            is_active=True
-        )
+        genre = Genre(id=genre_id, name="Comedy", is_active=True)
 
         assert repr(genre) == f"<Genre Comedy ({genre_id})>"
 

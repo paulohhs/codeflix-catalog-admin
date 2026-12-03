@@ -3,7 +3,6 @@ from uuid import UUID
 
 import pytest
 
-from src.core.category.domain.category_repository import CategoryRepository
 from src.core.category.application.usecases.create_category import (
     CreateCategory,
     CreateCategoryRequest,
@@ -12,6 +11,7 @@ from src.core.category.application.usecases.create_category import (
 from src.core.category.application.usecases.exceptions import (
     InvalidCategoryData,
 )
+from src.core.category.domain.category_repository import CategoryRepository
 
 
 class TestCreateCategory:
@@ -19,14 +19,14 @@ class TestCreateCategory:
         repository = MagicMock(CategoryRepository)
         use_case = CreateCategory(repository=repository)
         request = CreateCategoryRequest(
-            name="Test Category", 
+            name="Test Category",
             description="This is a test category",
             is_active=True,
         )
 
         category_response = use_case.execute(request=request)
         assert isinstance(category_response, CreateCategoryResponse)
-        
+
         category_id = category_response.id
         assert category_id is not None
         assert isinstance(category_id, UUID)

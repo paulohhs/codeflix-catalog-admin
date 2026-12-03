@@ -3,12 +3,14 @@ from decimal import Decimal
 
 import pytest
 
+from src.core.video.application.use_cases.create_video_without_media import (
+    CreateVideoWithoutMedia,
+)
 from src.core.video.application.use_cases.exceptions import (
     InvalidVideo,
     RelatedEntitiesNotFound,
 )
 from src.core.video.domain.value_objects import Rating
-from src.core.video.application.use_cases.create_video_without_media import CreateVideoWithoutMedia
 from src.core.video.domain.video import Video
 
 
@@ -20,8 +22,8 @@ class TestCreateVideoWithoutMedia:
             ("genres", "Genres with provided IDs not found"),
             ("cast_members", "Cast Members with provided IDs not found"),
             # Todos os erros devem aparecer de uma única vez
-            ("all", "")
-        ]
+            ("all", ""),
+        ],
     )
     def test_when_some_entity_does_not_exist_then_raise_related_entities_not_found(
         self,
@@ -78,7 +80,7 @@ class TestCreateVideoWithoutMedia:
             entities_data["genres"] = inexist_entities
             entities_data["cast_members"] = inexist_entities
 
-            match_error  = (
+            match_error = (
                 "Categories with provided IDs not found, "
                 "Genres with provided IDs not found, "
                 "Cast Members with provided IDs not found"
@@ -103,7 +105,7 @@ class TestCreateVideoWithoutMedia:
         [
             ("", "title cannot be empty"),
             ("a" * 256, "title cannot be longer than 255"),
-        ]
+        ],
     )
     def test_when_title_is_invalid_then_return_invalid_video(
         self,

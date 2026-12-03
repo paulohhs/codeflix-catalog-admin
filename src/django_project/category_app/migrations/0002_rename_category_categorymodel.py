@@ -4,14 +4,13 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('category_app', '0001_initial'),
+        ("category_app", "0001_initial"),
     ]
 
     operations = [
         migrations.RenameModel(
-            old_name='Category',
-            new_name='CategoryModel',
+            old_name="Category",
+            new_name="CategoryModel",
         ),
     ]

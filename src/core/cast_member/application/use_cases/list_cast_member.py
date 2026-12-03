@@ -1,9 +1,13 @@
 from dataclasses import dataclass
 from uuid import UUID
 
+from src.core._shared.application.list_response import (
+    ListInput,
+    ListOutput,
+    ListOutputMeta,
+)
 from src.core.cast_member.domain.cast_member import CastMemberType
 from src.core.cast_member.domain.cast_member_repository import CastMemberRepository
-from src.core._shared.application.list_response import ListOutput, ListOutputMeta, ListInput
 
 
 @dataclass
@@ -34,9 +38,10 @@ class ListCastMember:
                     id=cast_member.id,
                     name=cast_member.name,
                     type=cast_member.type,
-                ) for cast_member in cast_members
+                )
+                for cast_member in cast_members
             ],
-            key = lambda cast_member: getattr(cast_member, input.order_by)
+            key=lambda cast_member: getattr(cast_member, input.order_by),
         )
 
         cast_members_page = self.Output.paginate(
@@ -50,6 +55,6 @@ class ListCastMember:
             meta=ListOutputMeta(
                 current_page=input.current_page,
                 per_page=input.per_page,
-                total=len(sorted_cast_members)
-            )
+                total=len(sorted_cast_members),
+            ),
         )

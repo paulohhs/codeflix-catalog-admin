@@ -1,8 +1,8 @@
 import uuid
 
-from rest_framework.test import APIClient
-from rest_framework import status
 import pytest
+from rest_framework import status
+from rest_framework.test import APIClient
 
 from src.core.category.domain.category import Category
 from src.django_project.category_app.repository import DjangoORMCategoryRepository
@@ -42,7 +42,7 @@ class TestListAPI:
                 "current_page": 1,
                 "per_page": 2,
                 "total": 2,
-            }
+            },
         }
 
         assert response.status_code == status.HTTP_200_OK
@@ -56,7 +56,7 @@ class TestListAPI:
             ("name", 2),
             ("description", 1),
             ("description", 2),
-        ]
+        ],
     )
     def test_list_categories_with_sorting_and_pagination(
         self,
@@ -100,7 +100,7 @@ class TestListAPI:
                 "current_page": current_page,
                 "per_page": 2,
                 "total": 3,
-            }
+            },
         }
 
         url = f"/api/categories/?order_by={order_by}&current_page={current_page}"
@@ -114,7 +114,7 @@ class TestListAPI:
 @pytest.mark.django_db
 class TestRetrieveAPI:
     def test_when_id_is_invalid_return_400(self, authenticated_api_client: APIClient):
-        url = '/api/categories/1234567/'
+        url = "/api/categories/1234567/"
 
         response = authenticated_api_client.get(url)
         assert response.status_code == status.HTTP_400_BAD_REQUEST
@@ -144,7 +144,9 @@ class TestRetrieveAPI:
         assert response.status_code == status.HTTP_200_OK
         assert response.data == expected_data
 
-    def test_return_404_when_category_not_exists(self, authenticated_api_client: APIClient):
+    def test_return_404_when_category_not_exists(
+        self, authenticated_api_client: APIClient
+    ):
         url = f"/api/categories/{uuid.uuid4()}/"
         response = authenticated_api_client.get(url)
 
@@ -153,15 +155,17 @@ class TestRetrieveAPI:
 
 @pytest.mark.django_db
 class TestCreateAPI:
-    def test_when_payload_is_invalid_then_return_400(self, authenticated_api_client: APIClient):
-        url = '/api/categories/'
+    def test_when_payload_is_invalid_then_return_400(
+        self, authenticated_api_client: APIClient
+    ):
+        url = "/api/categories/"
 
         response = authenticated_api_client.post(
             url,
             data={
                 "name": "",
                 "description": "Movie description",
-            }
+            },
         )
         assert response.status_code == status.HTTP_400_BAD_REQUEST
 
@@ -170,14 +174,14 @@ class TestCreateAPI:
         category_repository: DjangoORMCategoryRepository,
         authenticated_api_client: APIClient,
     ):
-        url = '/api/categories/'
-        
+        url = "/api/categories/"
+
         response = authenticated_api_client.post(
             url,
             data={
                 "name": "Movie",
                 "description": "Movie description",
-            }
+            },
         )
         assert response.status_code == status.HTTP_201_CREATED
         assert category_repository.list() == [
@@ -192,21 +196,23 @@ class TestCreateAPI:
 
 @pytest.mark.django_db
 class TestUpdateAPI:
-    def test_when_payload_is_invalid_then_return_400(self, authenticated_api_client: APIClient):
-        url = '/api/categories/12345678/'
-        
+    def test_when_payload_is_invalid_then_return_400(
+        self, authenticated_api_client: APIClient
+    ):
+        url = "/api/categories/12345678/"
+
         response = authenticated_api_client.put(
             url,
             data={
                 "name": "",
                 "description": "Movie description",
-            }
+            },
         )
         assert response.status_code == status.HTTP_400_BAD_REQUEST
         assert response.data == {
             "name": ["This field may not be blank."],
             "id": ["Must be a valid UUID."],
-            "is_active": ["This field is required."]
+            "is_active": ["This field is required."],
         }
 
     def test_when_payload_is_valid_update_category_and_return_204(
@@ -216,15 +222,15 @@ class TestUpdateAPI:
         authenticated_api_client: APIClient,
     ):
         category_repository.save(mock_movie_category)
-        
-        url = f'/api/categories/{mock_movie_category.id}/'
+
+        url = f"/api/categories/{mock_movie_category.id}/"
         response = authenticated_api_client.put(
             url,
             data={
                 "name": "Docs",
                 "description": "Docs description",
                 "is_active": True,
-            }
+            },
         )
         assert response.status_code == status.HTTP_204_NO_CONTENT
 
@@ -234,7 +240,9 @@ class TestUpdateAPI:
         assert updated_category.description == "Docs description"
         assert updated_category.is_active is True
 
-    def test_when_category_doesnt_exist_then_return_404(self, authenticated_api_client: APIClient):
+    def test_when_category_doesnt_exist_then_return_404(
+        self, authenticated_api_client: APIClient
+    ):
         url = f"/api/categories/{uuid.uuid4()}/"
         response = authenticated_api_client.put(
             url,
@@ -249,13 +257,17 @@ class TestUpdateAPI:
 
 @pytest.mark.django_db
 class TestDeleteAPI:
-    def test_when_id_is_invalid_then_return_400(self, authenticated_api_client: APIClient):
+    def test_when_id_is_invalid_then_return_400(
+        self, authenticated_api_client: APIClient
+    ):
         url = f"/api/categories/12345678/"
         response = authenticated_api_client.delete(url)
 
         assert response.status_code == status.HTTP_400_BAD_REQUEST
 
-    def test_when_category_doesnt_exist_then_return_404(self, authenticated_api_client: APIClient):
+    def test_when_category_doesnt_exist_then_return_404(
+        self, authenticated_api_client: APIClient
+    ):
         url = f"/api/categories/{uuid.uuid4()}/"
         response = authenticated_api_client.delete(url)
 
@@ -278,19 +290,20 @@ class TestDeleteAPI:
 
 @pytest.mark.django_db
 class TestPartialUpdateAPI:
-    def test_when_id_is_invalid_then_return_400(self, authenticated_api_client: APIClient):
-        url = '/api/categories/12345678/'
-        
-        response = authenticated_api_client.patch(
-            url,
-            data={"name": "Movie"}
-        )
+    def test_when_id_is_invalid_then_return_400(
+        self, authenticated_api_client: APIClient
+    ):
+        url = "/api/categories/12345678/"
+
+        response = authenticated_api_client.patch(url, data={"name": "Movie"})
         assert response.status_code == status.HTTP_400_BAD_REQUEST
         assert response.data == {
             "id": ["Must be a valid UUID."],
         }
 
-    def test_when_category_doesnt_exist_then_return_404(self, authenticated_api_client: APIClient):
+    def test_when_category_doesnt_exist_then_return_404(
+        self, authenticated_api_client: APIClient
+    ):
         url = f"/api/categories/{uuid.uuid4()}/"
         response = authenticated_api_client.patch(
             url,
@@ -307,13 +320,13 @@ class TestPartialUpdateAPI:
         authenticated_api_client: APIClient,
     ):
         category_repository.save(mock_movie_category)
-        
-        url = f'/api/categories/{mock_movie_category.id}/'
+
+        url = f"/api/categories/{mock_movie_category.id}/"
         response = authenticated_api_client.patch(
             url,
             data={
                 "name": "Docs",
-            }
+            },
         )
         assert response.status_code == status.HTTP_204_NO_CONTENT
 
@@ -335,13 +348,13 @@ class TestPartialUpdateAPI:
         authenticated_api_client: APIClient,
     ):
         category_repository.save(mock_movie_category)
-        
-        url = f'/api/categories/{mock_movie_category.id}/'
+
+        url = f"/api/categories/{mock_movie_category.id}/"
         response = authenticated_api_client.patch(
             url,
             data={
                 "description": "Docs description",
-            }
+            },
         )
         assert response.status_code == status.HTTP_204_NO_CONTENT
 
@@ -364,13 +377,13 @@ class TestPartialUpdateAPI:
     ):
         mock_movie_category.is_active = False
         category_repository.save(mock_movie_category)
-        
-        url = f'/api/categories/{mock_movie_category.id}/'
+
+        url = f"/api/categories/{mock_movie_category.id}/"
         response = authenticated_api_client.patch(
             url,
             data={
                 "is_active": True,
-            }
+            },
         )
         assert response.status_code == status.HTTP_204_NO_CONTENT
 
@@ -393,13 +406,13 @@ class TestPartialUpdateAPI:
     ):
         assert mock_movie_category.is_active is True
         category_repository.save(mock_movie_category)
-        
-        url = f'/api/categories/{mock_movie_category.id}/'
+
+        url = f"/api/categories/{mock_movie_category.id}/"
         response = authenticated_api_client.patch(
             url,
             data={
                 "is_active": False,
-            }
+            },
         )
         assert response.status_code == status.HTTP_204_NO_CONTENT
 
@@ -433,6 +446,7 @@ class TestPermissions:
     def test_with_token_signed_by_another_key_then_return_403(self):
         from cryptography.hazmat.primitives import serialization
         from cryptography.hazmat.primitives.asymmetric import rsa
+
         from src.shared.tests.mocks.mock_auth_token import ADMIN_ROLES, make_token
 
         other_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
@@ -464,5 +478,7 @@ class TestPermissions:
 
         assert client.get(self.url).status_code == status.HTTP_403_FORBIDDEN
 
-    def test_with_admin_token_then_return_200(self, authenticated_api_client: APIClient):
+    def test_with_admin_token_then_return_200(
+        self, authenticated_api_client: APIClient
+    ):
         assert authenticated_api_client.get(self.url).status_code == status.HTTP_200_OK

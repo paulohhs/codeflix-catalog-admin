@@ -1,9 +1,9 @@
 import uuid
+
 import pytest
 
 from src.core.genre.application.use_cases.delete_genre import DeleteGenre
 from src.core.genre.application.use_cases.exceptions import GenreNotFound
-
 
 
 class TestDeleteGenre:
@@ -28,4 +28,3 @@ class TestDeleteGenre:
 
         with pytest.raises(GenreNotFound, match="Genre not found"):
             use_case.execute(input=DeleteGenre.Input(id=uuid.uuid4()))
-        
