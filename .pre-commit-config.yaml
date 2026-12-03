@@ -1,0 +1,17 @@
+repos:
+  # 1. Hooks de higiene de arquivos (opcional, mas muito útil)
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace       # Remove espaços sobrando no fim das linhas
+      - id: end-of-file-fixer         # Garante uma linha em branco no final do arquivo
+      - id: check-yaml                # Valida sintaxe de arquivos YAML
+      - id: check-json                # Valida sintaxe de arquivos JSON
+
+  # 2. Ruff: Remove imports não utilizados, organiza a ordem dos imports e formata os arquivos
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.4
+    hooks:
+      - id: ruff
+        args: [--select, "F401,I", --fix]
+      - id: ruff-format
