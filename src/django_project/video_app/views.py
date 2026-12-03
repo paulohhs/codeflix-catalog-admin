@@ -33,9 +33,12 @@ from src.django_project.cast_member_app.repository import DjangoORMCastMemberRep
 from src.django_project.category_app.repository import DjangoORMCategoryRepository
 from src.django_project.genre_app.repository import DjangoORMGenreRepository
 from src.django_project.video_app.repository import DjangoORMVideoRepository
+from src.django_project.permissions import IsAdmin, IsAuthenticated
 
 
 class VideoViewSet(viewsets.ViewSet):
+    permission_classes = [IsAuthenticated & IsAdmin]
+
     def create(self, request: Request) -> Response:
         serializer = CreateVideoWithoutMediaInputSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
