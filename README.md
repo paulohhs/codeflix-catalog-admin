@@ -8,9 +8,13 @@ Intalação das dependências:
 
 `pip install -r requirements.txt`
 
-Execução do servidor para testes:
+Execução do servidor:
 
 `python manage.py runserver`
+
+Execução dos testes:
+
+`pytest`
 
 IMPORTANTE:
 
